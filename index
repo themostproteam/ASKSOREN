@@ -1,0 +1,2239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Ask Soren — Real Stories &amp; What Happened Next</title>
+  <meta name="description" content="Read real relationship stories and what happened two weeks later. Share your own story privately." />
+
+  <!-- Google Fonts: Inter & Newsreader (Editorial Serif) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,700;1,6..72,500&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            serif: ['Newsreader', 'Georgia', 'serif'],
+          },
+          colors: {
+            paper: {
+              bg: 'var(--paper-bg)',
+              surface: 'var(--paper-surface)',
+              elevated: 'var(--paper-elevated)',
+              border: 'var(--paper-border)',
+              ink: 'var(--paper-ink)',
+              muted: 'var(--paper-muted)',
+              amber: 'var(--paper-amber)',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Comfortable Cool Slate-Mist Reading Theme (Default) + Soft Night Reading Mode -->
+  <style>
+    :root {
+      --paper-bg: #f3f5f8;
+      --paper-surface: #ffffff;
+      --paper-elevated: #e9edf3;
+      --paper-border: #dce2ec;
+      --paper-ink: #1a202c;
+      --paper-muted: #526075;
+      --paper-amber: #b45309;
+    }
+    html.dark {
+      --paper-bg: #14171d;
+      --paper-surface: #1c2028;
+      --paper-elevated: #252a34;
+      --paper-border: #313846;
+      --paper-ink: #eef1f6;
+      --paper-muted: #9aa5b5;
+      --paper-amber: #f59e0b;
+    }
+  </style>
+
+  <!-- Vercel Analytics -->
+  <script defer src="/_vercel/insights/script.js"></script>
+
+  <!-- =====================================================================
+       AD NETWORK HEAD SCRIPT (PASTE ADSENSE OR MONETAG TAG HERE WHEN READY)
+       =====================================================================
+       <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+       ===================================================================== -->
+</head>
+<body class="bg-paper-bg text-paper-ink font-sans antialiased selection:bg-amber-500/25 selection:text-amber-900 dark:selection:text-amber-200 transition-colors duration-200">
+
+  <!-- Mobile-First Editorial Container (max-w-[480px]) -->
+  <div class="max-w-[480px] mx-auto min-h-screen bg-paper-bg sm:border-x sm:border-paper-border/80 flex flex-col">
+
+    <!-- STICKY EDITORIAL HEADER -->
+    <header class="sticky top-0 z-30 bg-paper-bg/95 backdrop-blur-md border-b border-paper-border px-4 py-3 flex items-center justify-between gap-2">
+      <button onclick="navigateToHome()" class="flex items-center gap-2.5 text-left focus:outline-none group">
+        <div class="w-8 h-8 rounded-xl bg-amber-600/15 dark:bg-amber-500/15 border border-amber-600/35 dark:border-amber-500/40 flex items-center justify-center group-hover:bg-amber-600/25 transition-colors">
+          <span class="font-serif font-bold text-lg text-amber-700 dark:text-amber-400">S</span>
+        </div>
+        <div>
+          <span class="block font-bold tracking-tight text-sm text-paper-ink leading-none">ASK SOREN</span>
+          <span class="block text-[11px] text-paper-muted mt-1 leading-none">Real Stories &amp; Updates</span>
+        </div>
+      </button>
+
+      <div class="flex items-center gap-1.5">
+        <button id="theme-toggle-btn" onclick="toggleReadingTheme()" aria-label="Switch reading theme" title="Switch Warm Day / Soft Night theme" class="p-2 rounded-xl bg-paper-surface hover:bg-paper-elevated border border-paper-border text-paper-ink transition-colors">
+          <svg id="theme-icon-moon" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+          <svg id="theme-icon-sun" class="w-4 h-4 hidden text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+        </button>
+        <button onclick="openSubmitDrawer()" class="px-3 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 dark:bg-amber-500 dark:hover:bg-amber-400 text-white dark:text-zinc-950 text-xs font-bold transition-colors shadow-sm">
+          + Share Story
+        </button>
+      </div>
+    </header>
+
+    <!-- ===================================================================
+         AD SLOT #1: CLEAN TOP 320x50 HEADER BANNER (SHARED ACROSS PUBLIC VIEWS)
+         =================================================================== -->
+    <div id="top-ad-wrapper" class="px-4 pt-3 pb-1">
+      <div class="w-full rounded-xl bg-paper-surface border border-paper-border/80 px-3 py-2 flex flex-col items-center justify-center">
+        <span class="text-[9px] uppercase tracking-widest text-paper-muted/75 mb-1">Sponsored</span>
+        <!-- PASTE AD SLOT #1 CODE HERE (Google AdSense 320x50 Banner or Monetag Banner) -->
+        <!-- <ins class="adsbygoogle" style="display:inline-block;width:320px;height:50px" data-ad-client="ca-pub-XXXX" data-ad-slot="1111111111"></ins> -->
+        <div class="w-full max-w-[320px] h-[50px] rounded-lg bg-paper-elevated/80 border border-dashed border-paper-border flex items-center justify-center text-[11px] text-paper-muted">
+          Top Banner Space (320×50)
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================================================================
+         VIEW 1: MAIN FRONT PAGE VIEW ('/')
+         Shows all 10+ complete stories untruncated + button for What Happened Next
+         =================================================================== -->
+    <main id="main-feed-view" class="px-4 py-4 flex-1">
+      <!-- Friendly Intro & Submission Prompt -->
+      <div class="mb-4 rounded-2xl bg-paper-surface border border-paper-border p-4 flex items-center justify-between gap-3 shadow-sm">
+        <div>
+          <h1 class="font-serif text-xl font-bold text-paper-ink leading-snug">Real Stories &amp; Updates</h1>
+          <p class="text-[13px] text-paper-muted mt-1 leading-relaxed">
+            Read each full story below, then tap the button to see what happened two weeks later.
+          </p>
+        </div>
+        <button onclick="openSubmitDrawer()" class="shrink-0 px-3 py-2 rounded-xl bg-paper-elevated hover:bg-paper-border border border-amber-600/35 dark:border-amber-500/35 text-amber-800 dark:text-amber-400 font-bold text-xs transition-colors">
+          Send Yours
+        </button>
+      </div>
+
+      <!-- Category Filter Pills -->
+      <div id="feed-category-pills" class="flex items-center gap-1.5 overflow-x-auto pb-2.5">
+        <!-- Populated dynamically -->
+      </div>
+
+      <!-- Update Availability Filter & Story Counter -->
+      <div class="flex items-center justify-between gap-2 pb-3.5 text-xs">
+        <div class="inline-flex rounded-xl bg-paper-surface border border-paper-border p-1">
+          <button id="filter-update-all" onclick="setUpdateFilter('all')" class="px-2.5 py-1 rounded-lg font-semibold bg-amber-600 dark:bg-amber-500 text-white dark:text-zinc-950 transition-colors">
+            All Stories
+          </button>
+          <button id="filter-update-only" onclick="setUpdateFilter('with-update')" class="px-2.5 py-1 rounded-lg font-semibold text-paper-muted hover:text-paper-ink transition-colors">
+            Has 2-Week Update
+          </button>
+        </div>
+        <span id="feed-showing-count" class="text-[11px] font-medium text-paper-muted">Showing 15 of 100</span>
+      </div>
+
+      <!-- Vertical Card Feed of Complete Original Stories (with 1 subtle native ad every 3 stories) -->
+      <div id="main-feed-list" class="space-y-4">
+        <!-- Populated dynamically -->
+      </div>
+
+      <!-- Load More Pagination Button -->
+      <div id="feed-load-more-wrap" class="mt-5 text-center">
+        <button onclick="loadMoreFeedStories()" class="w-full py-3.5 px-4 rounded-xl bg-paper-surface hover:bg-paper-elevated border border-paper-border text-xs sm:text-sm font-bold text-paper-ink transition-colors shadow-sm">
+          Load More Stories
+        </button>
+      </div>
+    </main>
+
+    <!-- ===================================================================
+         VIEW 2: CLICK-IN UPDATE PAGE ('?story=<slug>')
+         =================================================================== -->
+    <main id="story-detail-view" class="hidden px-4 py-3 flex-1">
+      <!-- Top Navigation & Copy FB Link Bar -->
+      <div class="mb-3 flex items-center justify-between gap-2">
+        <button onclick="navigateToHome()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-paper-surface hover:bg-paper-elevated border border-paper-border text-xs font-semibold text-paper-ink transition-colors">
+          <span>← All Stories</span>
+        </button>
+        <button onclick="copyDeepLinkForFB()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-amber-600/10 hover:bg-amber-600/20 dark:bg-amber-500/10 dark:hover:bg-amber-500/20 border border-amber-600/35 dark:border-amber-500/35 text-xs font-semibold text-amber-800 dark:text-amber-400 transition-colors">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+          </svg>
+          <span>Copy FB Link</span>
+        </button>
+      </div>
+
+      <!-- Click-In 2-Week Update Article -->
+      <article class="bg-paper-surface rounded-2xl border border-paper-border p-5 shadow-sm">
+        <!-- Metadata Row -->
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-paper-muted mb-3">
+          <span id="detail-category" class="px-2.5 py-1 rounded-lg bg-amber-600/10 dark:bg-amber-500/10 text-amber-800 dark:text-amber-400 border border-amber-600/25 dark:border-amber-500/25 font-semibold text-[11px]">
+            Divorce &amp; Regret
+          </span>
+          <div class="flex items-center gap-2 text-[11px]">
+            <span id="detail-reads">34.8k reads</span>
+            <span>•</span>
+            <span id="detail-read-time">3 min read</span>
+          </div>
+        </div>
+
+        <!-- Concise Recap Box of the Original Story -->
+        <div class="mb-5 p-3.5 rounded-xl bg-paper-elevated/85 border-l-2 border-amber-600 dark:border-amber-400">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-amber-800 dark:text-amber-400 mb-1.5">The First Story</p>
+          <p id="detail-original-story" class="text-[13.5px] text-paper-ink/90 leading-relaxed whitespace-pre-line">
+            <!-- Populated dynamically -->
+          </p>
+        </div>
+
+        <!-- Update Headline -->
+        <div class="mb-2">
+          <span id="detail-update-badge" class="inline-block px-2.5 py-0.5 rounded-md bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30 text-[10px] font-bold uppercase tracking-wider mb-2">
+            2-Week Update Posted
+          </span>
+          <h1 id="detail-title" class="font-serif text-2xl font-bold text-paper-ink leading-snug">
+            <!-- Populated dynamically -->
+          </h1>
+        </div>
+
+        <p id="detail-contributor" class="text-xs text-paper-muted pb-4 mb-5 border-b border-paper-border">
+          <!-- Populated dynamically -->
+        </p>
+
+        <!-- Full 2-Week Update Letter (or Waiting Notice if no response yet) -->
+        <div id="detail-aftermath-body" class="space-y-4 text-[16px] leading-[1.8] text-paper-ink">
+          <!-- Populated dynamically -->
+        </div>
+
+        <!-- ===============================================================
+             AD SLOT #2: SINGLE SUBTLE NATIVE BREATHER CARD
+             Placed cleanly between the update letter and reader vote
+             =============================================================== -->
+        <div class="my-7 rounded-2xl bg-paper-bg border border-paper-border/90 p-3.5 flex flex-col items-center justify-center">
+          <span class="text-[9px] uppercase tracking-widest text-paper-muted/75 mb-2">Sponsored</span>
+          <!-- PASTE AD SLOT #2 CODE HERE (Google AdSense In-Article Native Unit or 300x250) -->
+          <!-- <ins class="adsbygoogle" style="display:block; text-align:center;" data-ad-layout="in-article" data-ad-format="fluid" data-ad-client="ca-pub-XXXX" data-ad-slot="2222222222"></ins> -->
+          <div class="w-full max-w-[336px] min-h-[100px] rounded-xl bg-paper-elevated/80 border border-dashed border-paper-border flex flex-col items-center justify-center p-4 text-center">
+            <span class="text-xs font-semibold text-paper-ink/80">Single In-Article Ad Space</span>
+            <span class="text-[11px] text-paper-muted mt-1">Placed cleanly before the Reader Vote</span>
+          </div>
+        </div>
+
+        <!-- INTERACTIVE LIVE READER VOTE -->
+        <section class="pt-2">
+          <div class="flex items-center justify-between mb-1.5">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-paper-ink">What Do You Think?</h3>
+            <span id="detail-poll-count" class="text-xs font-semibold text-amber-700 dark:text-amber-400">0 votes</span>
+          </div>
+          <p id="detail-poll-question" class="text-[15px] font-medium text-paper-ink mb-3.5">
+            <!-- Populated dynamically -->
+          </p>
+          <div id="detail-poll-options" class="space-y-2.5">
+            <!-- Populated dynamically -->
+          </div>
+        </section>
+      </article>
+
+      <!-- INLINE STORY + UPDATE SUBMISSION CTA CARD -->
+      <section class="mt-5 rounded-2xl bg-paper-surface border border-paper-border p-5 flex items-center justify-between gap-3 shadow-sm">
+        <div>
+          <span class="inline-block px-2 py-0.5 rounded bg-amber-600/10 dark:bg-amber-500/10 text-amber-800 dark:text-amber-400 border border-amber-600/25 dark:border-amber-500/25 text-[10px] font-bold uppercase tracking-wider mb-1.5">
+            100% Private
+          </span>
+          <h2 class="font-serif text-lg font-bold text-paper-ink">Have Your Own Story?</h2>
+          <p class="text-xs text-paper-muted mt-0.5 leading-relaxed">
+            Send your story and update without sharing your name.
+          </p>
+        </div>
+        <button onclick="openSubmitDrawer()" class="shrink-0 px-3.5 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 dark:bg-amber-500 dark:hover:bg-amber-400 text-white dark:text-zinc-950 font-bold text-xs transition-colors">
+          Share Story
+        </button>
+      </section>
+
+      <!-- 3 "MORE STORIES TO READ" LINKS AT THE BOTTOM -->
+      <section class="mt-6 mb-2">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="font-serif text-lg font-bold text-paper-ink">More Stories to Read</h2>
+          <button onclick="navigateToHome()" class="text-xs font-semibold text-amber-700 dark:text-amber-400 hover:underline">See all →</button>
+        </div>
+        <div id="next-stories-list" class="space-y-2.5">
+          <!-- Populated dynamically with 3 curated stories -->
+        </div>
+      </section>
+    </main>
+
+    <!-- ===================================================================
+         VIEW 3: PIN-PROTECTED ADMIN MODERATION PAGE ('?admin=1')
+         =================================================================== -->
+    <main id="admin-view" class="hidden px-4 py-4 flex-1">
+      <!-- Top Bar -->
+      <div class="mb-4 flex items-center justify-between gap-2">
+        <button onclick="navigateToHome()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-paper-surface hover:bg-paper-elevated border border-paper-border text-xs font-semibold text-paper-ink transition-colors">
+          <span>← Back to Stories</span>
+        </button>
+        <button id="admin-lock-btn" onclick="lockAdminSession()" class="hidden px-3 py-2 rounded-xl bg-red-500/10 hover:bg-red-500/20 border border-red-500/30 text-xs font-semibold text-red-600 dark:text-red-400 transition-colors">
+          Lock Admin
+        </button>
+      </div>
+
+      <!-- STEP A: PIN LOCK GATE -->
+      <section id="admin-pin-gate" class="rounded-2xl bg-paper-surface border border-paper-border p-6 text-center shadow-sm">
+        <div class="w-12 h-12 rounded-2xl bg-amber-600/15 dark:bg-amber-500/15 border border-amber-600/35 dark:border-amber-500/35 text-amber-700 dark:text-amber-400 font-serif font-bold text-2xl flex items-center justify-center mx-auto mb-3">
+          S
+        </div>
+        <h1 class="font-serif text-xl font-bold text-paper-ink mb-1">Admin Story Review</h1>
+        <p class="text-xs text-paper-muted mb-5 leading-relaxed">
+          Enter your admin PIN to review reader stories and publish them to the site.
+          <span class="block text-amber-700 dark:text-amber-400 mt-1">(Default PIN: <strong>1234</strong> — you can change this inside)</span>
+        </p>
+
+        <form onsubmit="handleAdminPinUnlock(event)" class="max-w-[260px] mx-auto space-y-3">
+          <input id="admin-pin-input" type="password" inputmode="numeric" maxlength="12" required placeholder="Enter PIN (1234)" class="w-full text-center tracking-[0.35em] font-bold rounded-xl bg-paper-bg border border-paper-border px-4 py-3 text-base text-paper-ink placeholder-paper-muted/60 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400" />
+          <p id="admin-pin-error" class="hidden text-xs text-red-600 dark:text-red-400 font-medium">Wrong PIN. Try 1234 or your saved PIN.</p>
+          <button type="submit" class="w-full py-3 px-4 rounded-xl bg-amber-600 hover:bg-amber-700 dark:bg-amber-500 dark:hover:bg-amber-400 text-white dark:text-zinc-950 font-bold text-xs transition-colors">
+            Open Review Queue
+          </button>
+        </form>
+      </section>
+
+      <!-- STEP B: UNLOCKED MODERATION DASHBOARD -->
+      <section id="admin-dashboard" class="hidden space-y-5">
+        <!-- Dashboard Header & Quick Stats -->
+        <div class="rounded-2xl bg-paper-surface border border-paper-border p-4 shadow-sm">
+          <div class="flex items-center justify-between mb-2">
+            <div>
+              <span class="text-[10px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400">Admin Panel</span>
+              <h1 class="font-serif text-xl font-bold text-paper-ink">Approve Reader Stories</h1>
+            </div>
+            <button onclick="seedDemoPendingSubmission()" class="px-2.5 py-1.5 rounded-lg bg-paper-elevated hover:bg-paper-border border border-paper-border text-[11px] font-semibold text-amber-800 dark:text-amber-400 transition-colors">
+              + Add Test Story
+            </button>
+          </div>
+          <div class="grid grid-cols-3 gap-2 mt-3 text-center">
+            <div class="rounded-xl bg-paper-bg border border-paper-border p-2.5">
+              <span id="stat-pending-count" class="block text-lg font-bold text-amber-700 dark:text-amber-400">0</span>
+              <span class="text-[10px] text-paper-muted uppercase tracking-wider">Waiting</span>
+            </div>
+            <div class="rounded-xl bg-paper-bg border border-paper-border p-2.5">
+              <span id="stat-approved-count" class="block text-lg font-bold text-emerald-600 dark:text-emerald-400">0</span>
+              <span class="text-[10px] text-paper-muted uppercase tracking-wider">Approved</span>
+            </div>
+            <div class="rounded-xl bg-paper-bg border border-paper-border p-2.5">
+              <span id="stat-total-count" class="block text-lg font-bold text-paper-ink">10</span>
+              <span class="text-[10px] text-paper-muted uppercase tracking-wider">Total Live</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tabs: Waiting Queue | Approved Live Stories | Permanent Export & PIN Settings -->
+        <div class="flex items-center gap-1.5 overflow-x-auto pb-1">
+          <button id="tab-btn-pending" onclick="switchAdminTab('pending')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-amber-600 dark:bg-amber-500 text-white dark:text-zinc-950 transition-colors whitespace-nowrap">
+            Waiting (<span id="tab-pending-badge">0</span>)
+          </button>
+          <button id="tab-btn-approved" onclick="switchAdminTab('approved')" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-paper-surface text-paper-muted border border-paper-border transition-colors whitespace-nowrap">
+            Approved (<span id="tab-approved-badge">0</span>)
+          </button>
+          <button id="tab-btn-export" onclick="switchAdminTab('export')" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-paper-surface text-paper-muted border border-paper-border transition-colors whitespace-nowrap">
+            Save &amp; PIN
+          </button>
+        </div>
+
+        <!-- TAB 1: PENDING SUBMISSIONS QUEUE (EDITABLE + APPROVE / REJECT) -->
+        <div id="admin-tab-pending" class="space-y-4">
+          <!-- Populated dynamically -->
+        </div>
+
+        <!-- TAB 2: APPROVED COMMUNITY STORIES (DEEP LINK + 60-WORD FB REEL HOOK) -->
+        <div id="admin-tab-approved" class="hidden space-y-3">
+          <!-- Populated dynamically -->
+        </div>
+
+        <!-- TAB 3: PERMANENT CODE EXPORT & PIN CUSTOMIZATION -->
+        <div id="admin-tab-export" class="hidden space-y-4">
+          <!-- Permanent JS/JSON Export for GitHub/Vercel -->
+          <div class="rounded-2xl bg-paper-surface border border-paper-border p-4 space-y-3">
+            <div>
+              <h2 class="font-serif text-lg font-bold text-paper-ink">Save Stories Permanently</h2>
+              <p class="text-xs text-paper-muted mt-0.5 leading-relaxed">
+                Approved stories appear right away on this device. To save them permanently for all visitors on Vercel, copy the code below and paste it into <code class="text-amber-700 dark:text-amber-400">BASE_STORIES</code> inside <code class="text-amber-700 dark:text-amber-400">index.html</code>.
+              </p>
+            </div>
+            <textarea id="export-code-box" rows="7" readonly class="w-full rounded-xl bg-paper-bg border border-paper-border p-3 font-mono text-[11px] text-emerald-700 dark:text-emerald-300 focus:outline-none"></textarea>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="copyPermanentExportCode()" class="flex-1 py-2.5 px-3 rounded-xl bg-amber-600 hover:bg-amber-700 dark:bg-amber-500 dark:hover:bg-amber-400 text-white dark:text-zinc-950 font-bold text-xs transition-colors">
+                Copy Story Code
+              </button>
+              <button onclick="downloadBackupJson()" class="py-2.5 px-3 rounded-xl bg-paper-elevated hover:bg-paper-border border border-paper-border text-xs font-semibold text-paper-ink transition-colors">
+                Download Backup
+              </button>
+            </div>
+          </div>
+
+          <!-- Import JSON Backup -->
+          <div class="rounded-2xl bg-paper-surface border border-paper-border p-4 space-y-2.5">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-paper-ink">Restore From Backup</h3>
+            <textarea id="import-json-input" rows="3" placeholder="Paste your saved backup text here..." class="w-full rounded-xl bg-paper-bg border border-paper-border p-2.5 font-mono text-[11px] text-paper-ink placeholder-paper-muted/60 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"></textarea>
+            <button onclick="importBackupJson()" class="w-full py-2.5 px-3 rounded-xl bg-paper-elevated hover:bg-paper-border border border-paper-border text-xs font-semibold text-amber-800 dark:text-amber-400 transition-colors">
+              Load Backup Stories
+            </button>
+          </div>
+
+          <!-- Change Admin PIN -->
+          <div class="rounded-2xl bg-paper-surface border border-paper-border p-4 space-y-2.5">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-paper-ink">Change Admin PIN</h3>
+            <form onsubmit="handleChangeAdminPin(event)" class="flex gap-2">
+              <input id="new-admin-pin-input" type="text" inputmode="numeric" minlength="4" maxlength="12" required placeholder="New PIN (at least 4 numbers)" class="flex-1 rounded-xl bg-paper-bg border border-paper-border px-3 py-2 text-xs text-paper-ink placeholder-paper-muted/60 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400" />
+              <button type="submit" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 dark:bg-amber-500 dark:hover:bg-amber-400 text-white dark:text-zinc-950 font-bold text-xs transition-colors">
+                Save PIN
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- CLEAN EDITORIAL FOOTER + ADMIN REVIEW LINK -->
+    <footer class="px-4 pt-5 pb-8 mt-4 border-t border-paper-border text-center text-xs text-paper-muted">
+      <p class="font-serif font-bold text-sm text-paper-ink mb-1">Ask Soren</p>
+      <p class="text-[11px] text-paper-muted max-w-xs mx-auto mb-4 leading-relaxed">
+        Real relationship stories and two-week updates. Names and personal details are changed to keep everyone private.
+      </p>
+      <div class="flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-[11px] mb-3">
+        <button onclick="openPolicyModal('privacy')" class="hover:text-amber-700 dark:hover:text-amber-400 transition-colors">Privacy</button>
+        <span>•</span>
+        <button onclick="openPolicyModal('terms')" class="hover:text-amber-700 dark:hover:text-amber-400 transition-colors">About</button>
+        <span>•</span>
+        <button onclick="navigateToAdmin()" class="hover:text-amber-700 dark:hover:text-amber-400 transition-colors inline-flex items-center gap-1 font-semibold text-paper-ink">
+          <span>Admin Review</span>
+          <span id="footer-pending-badge" class="hidden px-1.5 py-0.2 rounded-full bg-amber-600 dark:bg-amber-500 text-white dark:text-zinc-950 text-[10px] font-bold">0</span>
+        </button>
+      </div>
+      <p class="text-[10px] text-paper-muted/75">© 2026 Ask Soren</p>
+    </footer>
+
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast-msg" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2 rounded-xl bg-paper-surface border border-amber-600/40 dark:border-amber-500/50 text-xs font-semibold text-paper-ink shadow-xl text-center max-w-[90vw]">
+    Copied!
+  </div>
+
+  <!-- =====================================================================
+       PUBLIC STORY + UPDATE SUBMISSION MODAL/DRAWER
+       ===================================================================== -->
+  <div id="submit-drawer-modal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="w-full max-w-[480px] bg-paper-surface border border-paper-border rounded-t-3xl sm:rounded-2xl max-h-[90vh] flex flex-col shadow-2xl">
+      <div class="p-4 sm:p-5 border-b border-paper-border flex items-center justify-between">
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400">100% Private</span>
+          <h3 class="font-serif text-lg font-bold text-paper-ink">Share Your Story &amp; Update</h3>
+        </div>
+        <button onclick="closeSubmitDrawer()" class="w-8 h-8 rounded-xl bg-paper-elevated text-paper-muted hover:text-paper-ink text-base font-bold flex items-center justify-center">×</button>
+      </div>
+
+      <div class="p-4 sm:p-5 overflow-y-auto">
+        <form id="public-submit-form" onsubmit="handlePublicStorySubmit(event)" class="space-y-3.5">
+          <!-- Topic & Title -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <div>
+              <label for="sub-category" class="block text-[11px] font-semibold uppercase tracking-wider text-paper-muted mb-1">Topic *</label>
+              <select id="sub-category" class="w-full rounded-xl bg-paper-bg border border-paper-border px-3 py-2.5 text-xs text-paper-ink focus:outline-none focus:border-amber-600 dark:focus:border-amber-400">
+                <option value="Divorce & Regret">Divorce &amp; Regret</option>
+                <option value="Hidden Phones">Hidden Phones</option>
+                <option value="Work Secrets">Work Secrets</option>
+                <option value="Family & In-Laws">Family &amp; In-Laws</option>
+              </select>
+            </div>
+            <div class="sm:col-span-2">
+              <label for="sub-headline" class="block text-[11px] font-semibold uppercase tracking-wider text-paper-muted mb-1">Short Title *</label>
+              <input id="sub-headline" type="text" required maxlength="130" placeholder="e.g., I found a second phone hidden inside his gym bag" class="w-full rounded-xl bg-paper-bg border border-paper-border px-3.5 py-2.5 text-xs text-paper-ink placeholder-paper-muted/60 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400" />
+            </div>
+          </div>
+
+          <!-- First Story -->
+          <div>
+            <label for="sub-original" class="block text-[11px] font-semibold uppercase tracking-wider text-paper-muted mb-1">
+              1. Your Story *
+            </label>
+            <textarea id="sub-original" rows="4" required maxlength="2500" placeholder="Tell us what happened (please leave out real names or addresses)..." class="w-full rounded-xl bg-paper-bg border border-paper-border px-3.5 py-2.5 text-xs text-paper-ink placeholder-paper-muted/60 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400 resize-none"></textarea>
+          </div>
+
+          <!-- Optional 2-Week Update -->
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <label for="sub-aftermath" class="block text-[11px] font-semibold uppercase tracking-wider text-amber-800 dark:text-amber-400">
+                2. What Happened Two Weeks Later (Optional)
+              </label>
+              <span class="text-[10px] text-paper-muted">Shown when readers click in</span>
+            </div>
+            <textarea id="sub-aftermath" rows="4" maxlength="3000" placeholder="What happened days or weeks later? (Leave blank if it is still happening)" class="w-full rounded-xl bg-paper-bg border border-paper-border px-3.5 py-2.5 text-xs text-paper-ink placeholder-paper-muted/60 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400 resize-none"></textarea>
+          </div>
+
+          <!-- Optional Question -->
+          <div>
+            <label for="sub-question" class="block text-[11px] font-semibold uppercase tracking-wider text-paper-muted mb-1">
+              3. Question for Readers to Vote On (Optional)
+            </label>
+            <input id="sub-question" type="text" maxlength="160" placeholder="e.g., Did I do the right thing, or did I go too far?" class="w-full rounded-xl bg-paper-bg border border-paper-border px-3.5 py-2.5 text-xs text-paper-ink placeholder-paper-muted/60 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400" />
+          </div>
+
+          <button type="submit" class="w-full py-3.5 px-4 rounded-xl bg-amber-600 hover:bg-amber-700 dark:bg-amber-500 dark:hover:bg-amber-400 text-white dark:text-zinc-950 font-bold text-xs sm:text-sm transition-colors shadow-sm">
+            Send Story for Review
+          </button>
+        </form>
+
+        <!-- Confirmation Screen -->
+        <div id="public-submit-success" class="hidden py-6 text-center space-y-3">
+          <div class="w-11 h-11 rounded-full bg-emerald-500/15 border border-emerald-500/35 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mx-auto text-lg font-bold">
+            ✓
+          </div>
+          <h4 class="font-serif text-lg font-bold text-emerald-600 dark:text-emerald-400">Sent!</h4>
+          <p class="text-xs text-paper-ink leading-relaxed max-w-xs mx-auto">
+            Thank you! Your story is waiting for admin approval before it goes live on the site.
+          </p>
+          <div class="pt-2 flex items-center justify-center gap-2">
+            <button onclick="resetPublicSubmitForm()" class="px-3.5 py-2 rounded-xl bg-paper-elevated border border-paper-border text-xs font-semibold text-amber-800 dark:text-amber-400">
+              Send Another
+            </button>
+            <button onclick="closeSubmitDrawer()" class="px-4 py-2 rounded-xl bg-amber-600 dark:bg-amber-500 text-white dark:text-zinc-950 text-xs font-bold">
+              Done
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- POLICY / DISCLAIMER MODAL -->
+  <div id="policy-modal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-[440px] bg-paper-surface border border-paper-border rounded-2xl p-5 shadow-2xl">
+      <div class="flex items-center justify-between pb-3 mb-3 border-b border-paper-border">
+        <h3 id="policy-title" class="font-bold text-sm text-paper-ink">Privacy</h3>
+        <button onclick="closePolicyModal()" class="p-1.5 rounded-lg bg-paper-elevated text-paper-muted hover:text-paper-ink text-xs font-bold">×</button>
+      </div>
+      <div id="policy-body" class="text-xs text-paper-muted leading-relaxed space-y-2.5">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- APPLICATION SCRIPT -->
+  <script>
+    // =========================================================================
+    // 1. 100 REALISTIC STORIES (30 WITH 2-WEEK UPDATES, 70 WAITING FOR UPDATE)
+    // =========================================================================
+    const CORE_STORIES = [
+      {
+        slug: "11-year-divorce-regret",
+        category: "Divorce & Regret",
+        reads: "34.8k reads",
+        readTime: "3 min read",
+        hasUpdate: true,
+        contributor: "Reader Story • 2-Week Update",
+        feedTitle: "I divorced my loyal husband of 11 years for a coworker—and realized I broke a good man's heart for nothing",
+        originalStory: "I divorced my husband of eleven years so I could be with a man I met at work.\nEveryone warned me I was throwing away a loyal, hardworking husband for a fantasy, but I refused to listen.\nSix months after my divorce was finalized, I moved in with my new boyfriend—and within weeks, I saw who he really was.\nHe was controlling, bad with money, and treated my kids like an inconvenience.\nYesterday, I saw my ex-husband at our son's school event looking happier and healthier than I've seen him in years.\nI realized I didn't upgrade my life—I just ruined a good man's heart for nothing.\nHave you ever watched someone throw away a great partner for a downgrade?",
+        aftermathTitle: "Two Weeks Later: I Walked Up to My Ex-Husband in the School Parking Lot to Say Sorry",
+        aftermathParagraphs: [
+          "After the school event ended, I could not stop shaking. Watching my ex-husband laugh easily with the other parents while my boyfriend texted me angry complaints about traffic made the truth hit me all at once.",
+          "I waited near his car in the parking lot until everyone left. When he walked over, I told him straight out that I had made the biggest mistake of my life and asked if we could ever grab a quiet coffee just to talk.",
+          "He did not yell or gloat. He looked at me calmly and said, 'I spent six months hurting over a marriage you walked out on in a week. I finally healed, and I am seeing someone now who appreciates what we build.'",
+          "That night, when I got back to the apartment, my boyfriend started arguing about why I took twenty extra minutes picking up my son and asked me to cover his share of the rent again. For the first time, I stopped making excuses—I packed two bags for my kids and me that weekend and moved into my sister's spare room."
+        ],
+        pollQuestion: "Was her ex-husband right to say no to getting back together?",
+        pollOptions: [
+          { label: "Yes — once trust is broken, let him move on", votes: 2140 },
+          { label: "He should have met her for one talk for the kids' sake", votes: 390 },
+          { label: "She only wanted him back because the new guy failed", votes: 1480 }
+        ]
+      },
+      {
+        slug: "pizza-hut-apple-watch",
+        category: "Hidden Phones",
+        reads: "26.1k reads",
+        readTime: "3 min read",
+        hasUpdate: true,
+        contributor: "Reader Story • 2-Week Update",
+        feedTitle: "I charged my husband's Apple Watch while he showered and saw a text from 'Pizza Hut' saying 'Can't wait for Friday'",
+        originalStory: "My husband never lets his phone leave his pocket, even when he goes to the bathroom.\nLast night he left his Apple Watch on the charger while taking a long shower.\nThe screen lit up with a message from a contact saved as 'Pizza Hut' that read: 'Can't wait for Friday night, bring that red shirt I like.'\nWhen I tapped the chat, I saw three months of late-night texts and hotel parking receipts.\nI took clear photos of the watch screen on my phone, put the watch back on the charger, and acted completely normal at dinner.\nIf you found proof like this, would you ask him tonight or wait until Friday?",
+        aftermathTitle: "Two Weeks Later: I Waited in the Hotel Lobby on Friday Night With His Packed Bags",
+        aftermathParagraphs: [
+          "I followed the advice of readers who told me not to warn him early. On Tuesday morning, I moved my half of our joint savings into my own bank account and met with a divorce lawyer.",
+          "On Friday afternoon, he kissed my forehead and said he had to stay late at work for an inventory count. Instead of calling him, I packed two suitcases with his clothes and drove to the hotel address from his watch.",
+          "I did not make a scene in the hallway. I sat quietly in the lobby until he walked through the front doors holding a bottle of wine and wearing the exact red shirt she mentioned.",
+          "When he saw me sitting next to his suitcases, all the color left his face. I handed him an envelope with the printed watch messages inside and told him to stay wherever he had planned to sleep that night."
+        ],
+        pollQuestion: "What do you think of how she handled Friday night?",
+        pollOptions: [
+          { label: "Smart move — she stayed calm and had all the proof", votes: 2890 },
+          { label: "She should have asked him at home in private", votes: 410 },
+          { label: "She should have waited to see if he said sorry", votes: 165 }
+        ]
+      },
+      {
+        slug: "secret-14k-transfer",
+        category: "Divorce & Regret",
+        reads: "19.7k reads",
+        readTime: "3 min read",
+        hasUpdate: true,
+        contributor: "Reader Story • 2-Week Update",
+        feedTitle: "My fiancé said we couldn't afford a honeymoon—then I saw he sent $14,000 to his female 'best friend'",
+        originalStory: "For eight months, my fiancé told me we needed to skip our honeymoon so we could save money for a house.\nI stopped buying new clothes, worked extra weekend shifts, and packed my lunch every single day.\nYesterday, he left his laptop open on the kitchen table and I saw a bank transfer of $14,000 to his female best friend.\nWhen I asked him about it calmly, he claimed she 'needed a quick loan for a work emergency' and got mad that I looked at his screen.\nOur wedding is in five weeks. Would you pause the wedding or call it off completely?",
+        aftermathTitle: "Two Weeks Later: The 'Work Emergency' Was Actually a Down Payment on Her New Apartment",
+        aftermathParagraphs: [
+          "Instead of arguing about me seeing his laptop, I told him the wedding was on hold until he showed me the signed loan paper and payback dates.",
+          "He stalled for four days before admitting there was no written agreement—and his sister finally slipped up and told me the truth over coffee. His 'best friend' had used the $14,000 to buy a studio apartment downtown, and he had co-signed her bills.",
+          "Meanwhile, I had been working overtime shifts and skipping basic comforts to save for a future he was secretly giving to another woman.",
+          "I called the wedding venue yesterday morning, gave up our deposit, and left the ring on his kitchen counter while he was at work."
+        ],
+        pollQuestion: "Was calling off the wedding five weeks early the right choice?",
+        pollOptions: [
+          { label: "Yes — she saved herself from a bad marriage", votes: 1940 },
+          { label: "Pause the wedding until the $14,000 is paid back", votes: 320 },
+          { label: "Forgive him if he stops talking to that friend", votes: 110 }
+        ]
+      },
+      {
+        slug: "work-retreat-room-service",
+        category: "Work Secrets",
+        reads: "22.4k reads",
+        readTime: "3 min read",
+        hasUpdate: true,
+        contributor: "Reader Story • 2-Week Update",
+        feedTitle: "My wife said she shared a hotel room with a female coworker—until I found a room service bill for two steaks",
+        originalStory: "My wife went out of town for a three-day work trip and called me every night from her hotel room.\nWhen she got home, I helped unpack her bag and found a folded room service receipt for two ribeye steaks, two glasses of red wine, and chocolate cake.\nThe strange part is that the female coworker she claimed to share the room with is strictly vegan and never drinks alcohol.\nWhen I asked how dinner was, she looked me right in the eye and said she ate a plain salad alone in bed.\nShould I show her the receipt tonight or ask her coworker casually at tomorrow's office picnic?",
+        aftermathTitle: "Two Weeks Later: She Admitted It Was Her Manager—And HR Found Out",
+        aftermathParagraphs: [
+          "I did not bring her coworker into it at the picnic—that felt unfair to someone who was not part of the lie. Instead, I put the receipt on the breakfast table the next morning.",
+          "She tried to say the hotel must have mixed up her bill with another room until I pointed out the last four numbers of her own credit card printed at the bottom.",
+          "She broke down and admitted she had been seeing her married manager for four months, and they had booked rooms next to each other during the work trip.",
+          "I packed my bag that afternoon and moved into a rental near my office. Two days later, someone else on her team reported them to HR, and both of them were put on leave."
+        ],
+        pollQuestion: "What stood out most in this story?",
+        pollOptions: [
+          { label: "How easily she lied to his face when asked nicely", votes: 1760 },
+          { label: "Using a vegan coworker as her cover story", votes: 680 },
+          { label: "Risking her job for a married boss", votes: 540 }
+        ]
+      },
+      {
+        slug: "mother-in-law-spare-key",
+        category: "Family & In-Laws",
+        reads: "17.9k reads",
+        readTime: "3 min read",
+        hasUpdate: true,
+        contributor: "Reader Story • 2-Week Update",
+        feedTitle: "I changed our front door locks after my mother-in-law walked into our bedroom at 7 AM—and my husband got mad at me",
+        originalStory: "For the past year, my mother-in-law has used her spare key to walk into our house without knocking whenever she wants to drop off groceries or fold laundry.\nLast Saturday at 7:00 AM, she walked straight into our bedroom while we were still sleeping to ask what we wanted for Sunday dinner.\nI told my husband that afternoon that the spare key was for real emergencies only, and I had a locksmith put in a keypad lock on Monday.\nWhen he came home and saw his mom could not walk in freely anymore, he called me 'controlling' and told me to text her the new door code.\nAm I wrong for refusing to give her the code?",
+        aftermathTitle: "Two Weeks Later: She Walked In During His Work Video Call—And He Finally Understood",
+        aftermathParagraphs: [
+          "I refused to send the door code, telling my husband that privacy in our own bedroom is a basic rule—even with family.",
+          "For three days he barely spoke to me, until his mom showed up unannounced on Thursday afternoon while he was working from home on an important client video call and walked right behind his chair.",
+          "After seeing firsthand what I had been dealing with for a whole year, he changed his mind that very evening.",
+          "He said sorry to me over dinner, called his mom, and told her we love having her over on Sundays—as long as she texts at least two hours before coming by."
+        ],
+        pollQuestion: "Was she right to change the locks to a keypad?",
+        pollOptions: [
+          { label: "Yes — walking into a bedroom at 7 AM crosses the line", votes: 2430 },
+          { label: "She should have asked for the spare key back first", votes: 490 },
+          { label: "Give the mom a guest code just for emergencies", votes: 310 }
+        ]
+      },
+      {
+        slug: "second-phone-gym-bag",
+        category: "Hidden Phones",
+        reads: "29.3k reads",
+        readTime: "3 min read",
+        hasUpdate: true,
+        contributor: "Reader Story • 2-Week Update",
+        feedTitle: "I reached into my boyfriend's gym bag for his car keys and found a second iPhone hidden inside a sock",
+        originalStory: "My boyfriend of three years always said he hated social media and barely used his phone.\nWhile he was washing his hands after the gym, he asked me to grab his car keys from the side pocket of his gym bag.\nMy hand hit a second, slim iPhone tucked inside an old black sock—and the lock screen showed three alerts from a dating app he claimed he deleted years ago.\nI did not know the passcode, so I slipped it right back into the sock before he walked out.\nShould I ask him about the second phone tonight or check our shared phone bill first?",
+        aftermathTitle: "Two Weeks Later: He Was Paying Cash Every Month for a Secret Prepaid Line",
+        aftermathParagraphs: [
+          "I waited until the next morning and checked our shared phone bill online—there was no extra line listed, which meant he was paying cash for a separate prepaid SIM card.",
+          "That evening, I asked him casually while making dinner if he had an old spare phone my younger brother could borrow because his screen broke. He paused for two full seconds before saying he threw all his old phones away years ago.",
+          "Looking straight at him, I asked, 'Even the one inside the black sock in your gym bag?'",
+          "He tried to claim a friend asked him to hold onto it, which made no sense at all. I packed my overnight bag, ended our three-year relationship on the spot, and blocked his number."
+        ],
+        pollQuestion: "What would you have done when you found the second phone?",
+        pollOptions: [
+          { label: "Same thing — test if he lies, then walk away", votes: 2180 },
+          { label: "Pull the phone out right away and confront him", votes: 790 },
+          { label: "Wait to see if he tells the truth on his own", votes: 140 }
+        ]
+      },
+      {
+        slug: "office-secret-santa-note",
+        category: "Work Secrets",
+        reads: "15.6k reads",
+        readTime: "3 min read",
+        hasUpdate: true,
+        contributor: "Reader Story • 2-Week Update",
+        feedTitle: "I found a card inside my husband's coat pocket from his new intern saying 'You're the only reason I stay at this job'",
+        originalStory: "My husband manages a marketing team and recently hired a 24-year-old intern.\nYesterday, I took his wool coat to the dry cleaner and checked the pockets so nothing would get ruined.\nInside the inner pocket was a folded card signed by his intern: 'Thank you for always staying late with me—you're the only reason I stay at this job.'\nHe has been telling me for two months that 'extra client work' was keeping him at the office until 9:30 PM three nights a week.\nHow do I bring up a card like this without him brushing it off as harmless?",
+        aftermathTitle: "Two Weeks Later: I Left the Card Next to His Coffee Mug—And He Refused to Show His Messages",
+        aftermathParagraphs: [
+          "Instead of accusing him of something I could not prove, I placed the card next to his coffee mug on Sunday morning and asked why he had kept it in his coat pocket.",
+          "At first he tried to laugh it off as 'a sweet thank-you note,' until I asked him to open his work chat messages in front of me right then.",
+          "He refused to hand over his phone—and that refusal told me everything I needed to know. Even if nothing physical had happened yet, he was hiding things and crossing clear lines.",
+          "We are living apart right now while going to counseling, and he asked to move off her team after realizing his marriage and job were both at risk."
+        ],
+        pollQuestion: "Is keeping a secret note like this crossing the line in a marriage?",
+        pollOptions: [
+          { label: "Yes — hiding late nights and secret notes breaks trust", votes: 1850 },
+          { label: "Bad boundaries at work, though maybe not a full affair", votes: 520 },
+          { label: "Just a harmless crush from the intern", votes: 190 }
+        ]
+      },
+      {
+        slug: "sister-in-law-wedding-dress",
+        category: "Family & In-Laws",
+        reads: "16.4k reads",
+        readTime: "3 min read",
+        hasUpdate: true,
+        contributor: "Reader Story • 2-Week Update",
+        feedTitle: "My fiancé's sister bought a long champagne lace gown for my wedding—and my fiancé told me not to 'start drama'",
+        originalStory: "Our wedding is three weeks away, and my dress is a champagne-ivory lace gown that I already shared photos of in our family chat.\nYesterday, my fiancé's older sister proudly sent a photo of the dress she just bought for our wedding: a floor-length champagne lace gown with a train.\nWhen I politely texted her asking if she could wear navy or green like the rest of the family, she replied that 'champagne is not white, so stop being insecure.'\nWorst of all, my fiancé told me I was overreacting and asked me not to start family drama right before the wedding.\nShould I let it go or put my foot down before the wedding day?",
+        aftermathTitle: "Two Weeks Later: I Showed Him Both Dress Photos Side by Side—And He Finally Stepped In",
+        aftermathParagraphs: [
+          "I sat down with my fiancé that night and put both dress photos side by side on my phone—explaining that the problem was him choosing his sister's pride over my feelings on our wedding day.",
+          "Seeing the two dresses next to each other finally made it click for him. He called his sister the next morning and told her clearly that if she wore a long champagne gown, she would not be in any family wedding photos.",
+          "Two days later, she traded it in for a dark burgundy evening dress.",
+          "Even better, my fiancé and I agreed on a rule before our wedding: we back each other up first, and deal with family pushback as a team."
+        ],
+        pollQuestion: "Was the bride right to speak up about the champagne dress?",
+        pollOptions: [
+          { label: "Yes — guests should never wear bridal colors", votes: 2610 },
+          { label: "Let her wear it and let guests judge her", votes: 430 },
+          { label: "The bride made too big a deal out of it", votes: 120 }
+        ]
+      },
+      {
+        slug: "rekindled-college-ex-regret",
+        category: "Divorce & Regret",
+        reads: "21.2k reads",
+        readTime: "3 min read",
+        hasUpdate: true,
+        contributor: "Reader Story • 2-Week Update",
+        feedTitle: "I ended a peaceful four-year relationship because I missed 'butterflies'—and realized too late that peace was real love",
+        originalStory: "For four years, I dated a kind, steady man who remembered how I liked my coffee, cheered for my goals, and never yelled during arguments.\nLast spring, I told myself our relationship felt 'too predictable' and broke up with him so I could feel excitement again.\nI spent the next six months dating people who gave me butterflies—and also gave me stress, last-minute cancellations, and mixed signals.\nLast week I saw my ex post a photo helping at an animal shelter with a genuine smile I had not seen in months.\nWhen you leave a good partner out of boredom, is it ever fair to reach back out?",
+        aftermathTitle: "Two Weeks Later: I Sent Him an Honest Apology With No Pressure—Here Is What He Said",
+        aftermathParagraphs: [
+          "After reading comments reminding me not to disrupt his peace just because I felt lonely, I waited ten days to make sure I was not acting on impulse.",
+          "I sent him one short, honest message thanking him for the four years of kindness he gave me, admitting I had confused calm love with boredom, and telling him he did not need to reply.",
+          "He wrote back two days later thanking me for being honest—and let me know kindly that while he wished me the best, he had moved on and did not want to go back.",
+          "It hurt to read, but his kindness taught me the exact lesson I needed: real love is steady and safe, and next time I will not throw away peace looking for fireworks."
+        ],
+        pollQuestion: "When someone leaves a good relationship out of boredom, should they reach out later?",
+        pollOptions: [
+          { label: "Leave them alone so they can move on in peace", votes: 1690 },
+          { label: "One honest apology with zero pressure is okay", votes: 840 },
+          { label: "Always try again if you still love them", votes: 460 }
+        ]
+      },
+      {
+        slug: "shared-icloud-album-sync",
+        category: "Hidden Phones",
+        reads: "24.5k reads",
+        readTime: "3 min read",
+        hasUpdate: true,
+        contributor: "Reader Story • 2-Week Update",
+        feedTitle: "My husband forgot our family iPad was still linked to his phone—and photos from his 'fishing trip' popped up in our living room",
+        originalStory: "My husband told me he was spending the weekend at a quiet cabin with two old friends where there was almost no phone signal.\nOn Saturday afternoon, I opened our family iPad to look up a dinner recipe and saw five new live photos pop up in the photo album.\nThere were no fishing rods or old friends—just poolside drinks, two plates of brunch, and a woman's sunglasses resting next to his watch.\nHe still thinks he has no cell service and has not texted me since Friday night.\nWhen he walks through the front door tomorrow afternoon, how should I greet him?",
+        aftermathTitle: "Two Weeks Later: I Printed the Poolside Photo and Framed It on the Kitchen Counter",
+        aftermathParagraphs: [
+          "I did not blow up his phone while he was still at the resort. Instead, I saved the photos, backed up our bank records, and printed the clearest poolside photo at a nearby shop.",
+          "When he walked through the door on Sunday evening carrying his fishing box and complaining about how 'tiring' the woods were, I simply pointed toward the kitchen counter.",
+          "Seeing the framed photo of his poolside drinks right next to his fishing gear left him completely speechless—he could not even think of an excuse.",
+          "I filed for divorce the very next week. Looking back, the smartest thing I did was stay quiet for 24 hours so he walked straight into his own lie."
+        ],
+        pollQuestion: "What do you think of her framing the photo before he got home?",
+        pollOptions: [
+          { label: "10/10 — stopped any lies before he could even speak", votes: 3120 },
+          { label: "I would have texted the photo to him right away", votes: 510 },
+          { label: "I would have packed his bags before he got back", votes: 690 }
+        ]
+      }
+    ];
+
+    // 90 Additional Realistic Reader Stories (Stories #11 to #30 have full 2-Week Updates; #31 to #100 await updates)
+    const EXTRA_STORY_SEEDS = [
+      // #11 - #30 (20 MORE STORIES WITH FULL 2-WEEK AFTERMATH RESPONSES)
+      {
+        category: "Hidden Phones",
+        title: "My boyfriend changed his phone passcode after four years—and said 'trusting people don't need passcodes'",
+        orig: "For four years my boyfriend and I knew each other's phone passcodes just to change music in the car.\nLast week I tried to skip a song while he was driving and saw he switched from a four-digit code to a long password.\nWhen I asked lightly when he changed it, he got defensive and said, 'People who actually trust their partner don't need to unlock their phone.'\nTwo nights later, I saw his screen light up at 1 AM with a locked notification that hid the sender's name.\nWould you bring up the sudden secrecy or quietly watch how he acts this week?",
+        aftermath: [
+          "I stayed calm and watched his habits for five days without starting an argument. Every time his phone buzzed, he flipped it face down on the table.",
+          "On Friday evening, he left his laptop open on our desk while taking out the trash, and his messaging app was still signed in.",
+          "He had been messaging an ex-coworker every night for six weeks, complaining about our relationship and making plans to meet for drinks while I worked late.",
+          "I took photos of the messages, packed my things while he was at work on Monday, and left my house key on top of his laptop."
+        ],
+        q: "Is suddenly changing a longtime phone passcode a red flag?"
+      },
+      {
+        category: "Divorce & Regret",
+        title: "I asked my husband for an 'open marriage' so I could date a guy from my gym—and my husband filed for divorce instead",
+        orig: "After seven years of marriage, I felt stuck in a routine and started crushing hard on a trainer at my gym.\nInstead of cheating behind my husband's back, I thought I was being mature by asking him if we could try an open marriage for six months.\nHe did not yell or cry—he just sat quietly for ten minutes, nodded once, and went to sleep in the guest room.\nThree days later, he handed me divorce papers and told me he would never share his wife with another man.\nI tried to take it back right away, but he refuses to stop the divorce. How do I fix this?",
+        aftermath: [
+          "I begged him to go to marriage counseling and promised I would switch gyms and never speak to the trainer again.",
+          "My husband looked at me sadly and said, 'The moment you asked to be with someone else, the marriage I believed in ended. Even if you stay, I will always know I was not enough for you.'",
+          "The gym trainer lost interest the second he found out I was getting divorced and had two kids to raise.",
+          "Our divorce became final last month, and watching my ex-husband build a peaceful new life is a pain I carry every single day."
+        ],
+        q: "Can a marriage recover once one partner asks to see other people?"
+      },
+      {
+        category: "Work Secrets",
+        title: "My husband's 'work mentor' is a 26-year-old woman he buys morning coffee for every single day",
+        orig: "My husband started a new sales job three months ago and talks nonstop about a 26-year-old woman he calls his 'work mentor.'\nYesterday I checked our shared credit card statement and noticed two coffee charges every weekday morning at 7:45 AM—even though he tells me he skips breakfast.\nWhen I asked if he was buying her coffee every morning, he said it was 'normal networking' and called me jealous.\nAm I overreacting, or is daily coffee before work crossing a line?",
+        aftermath: [
+          "I told him calmly that buying another woman coffee every single morning while telling me he was rushing to work felt dishonest.",
+          "At first he brushed me off, until I asked how he would feel if I bought a male coworker breakfast every morning before my shift without mentioning it.",
+          "He paused, looked at the credit card statement again, and admitted he liked the attention because work had been stressful.",
+          "He apologized properly, stopped the morning coffee runs, and started making time for us to have breakfast together before work instead."
+        ],
+        q: "Is buying a coworker coffee every morning harmless networking or crossing a boundary?"
+      },
+      {
+        category: "Family & In-Laws",
+        title: "My mother-in-law announced my pregnancy on Facebook before I even told my own parents",
+        orig: "My husband and I waited two years to get pregnant and asked his mom to keep our ultrasound photo completely private until my parents visited on Sunday.\nTwenty minutes after we left her house, my phone started blowing up with congratulations from cousins and high school acquaintances.\nShe had posted my ultrasound picture publicly on Facebook with the caption 'I'm going to be a grandma!' and tagged me in it.\nWhen I called and asked her to delete it immediately, she cried and said I was 'ruining her joy.'\nShould I put her on an information diet for the rest of the pregnancy?",
+        aftermath: [
+          "My husband called his mom right away and told her she had five minutes to take the post down—and she finally deleted it after sulking.",
+          "Even though my parents forgave the mix-up, we agreed she could not be trusted with private news anymore.",
+          "For the rest of the pregnancy, she found out gender news, baby names, and hospital arrival updates at the exact same time as everyone else.",
+          "When our baby arrived last week, we had twelve peaceful hours alone as new parents before telling anyone."
+        ],
+        q: "Was putting the mother-in-law on an information diet the right move?"
+      },
+      {
+        category: "Hidden Phones",
+        title: "I checked my partner's car GPS history and saw he stops at the same apartment complex every Tuesday after work",
+        orig: "My partner told me his Tuesday evening shifts always run ninety minutes late because of weekly warehouse inventory.\nLast week I borrowed his car to pick up groceries and the built-in navigation screen popped up with 'Recent Destinations.'\nEvery single Tuesday for the past two months, his car was parked at an apartment building ten minutes from our house from 5:30 PM to 7:00 PM.\nHe does not have any friends or family living in that part of town.\nShould I drive past the apartment next Tuesday or ask him about it tonight?",
+        aftermath: [
+          "I drove to the apartment parking lot the following Tuesday at 5:45 PM and parked two rows behind his car.",
+          "At 6:50 PM, he walked out of the building holding hands with a woman from his warehouse team and kissed her goodbye by her front door.",
+          "I took one clear photo from my car, drove home, and set his spare keys on the dining table before he got back.",
+          "When he walked in complaining about 'warehouse inventory,' I showed him the photo on my phone and ended things that night."
+        ],
+        q: "Would you have gone to see for yourself or confronted him first?"
+      },
+      {
+        category: "Divorce & Regret",
+        title: "I told my husband I never loved him during a heated fight—and now he treats me like a polite roommate",
+        orig: "During a stupid argument about holiday travel last month, I lost my temper and blurted out that I married him because he was 'safe' and never really felt passion for him.\nI regretted the words the second they left my mouth and apologized ten minutes later.\nSince that night, my husband has not yelled or argued once—he just cooks dinner, pays bills, and speaks to me like a polite coworker.\nHe stopped holding my hand, stopped kissing me goodbye, and moved his pillow to the spare bedroom.\nHow do you repair trust when you said the one thing a partner can never unhear?",
+        aftermath: [
+          "I realized quick apologies could not undo words that broke his heart, so I asked him to sit down and tell me honestly where his head was at.",
+          "He admitted quietly that hearing me call him a 'safe backup choice' made him feel foolish for loving me with everything he had for six years.",
+          "We started seeing a couples therapist every week, and I began showing up with consistent effort instead of empty promises.",
+          "It took three months of patience before he moved back into our bedroom—and I learned never to use cruel words just to win an argument."
+        ],
+        q: "Can a relationship bounce back after someone says 'I never really loved you' in anger?"
+      },
+      {
+        category: "Work Secrets",
+        title: "My fiancé took a 'last-minute solo work trip' to Miami—then his coworker tagged him in a beach club group photo",
+        orig: "My fiancé told me his company sent him alone to Miami for a three-day conference and said he would be stuck in meetings all weekend.\nOn Saturday night, I scrolled through Instagram and saw a public story from his coworker showing six people from his office clinking drinks at a beachfront club—with my fiancé standing right in the middle.\nWhen I texted to ask how his solo conference was going, he replied, 'Exhausting, just eating room service in my hotel room.'\nWhy would someone lie about a normal work group outing?",
+        aftermath: [
+          "I sent him a screenshot of the beach club photo without adding a single angry word.",
+          "He called me within thirty seconds stammering that he 'didn't want me to feel left out' because he knew I wanted a beach vacation.",
+          "When he got home, I told him directly that hiding where he was and who he was with broke my trust far worse than going to a group dinner ever could.",
+          "We paused our wedding planning for six months so he could prove he can be honest even when it feels uncomfortable."
+        ],
+        q: "Is lying about a group work trip just as bad as cheating?"
+      },
+      {
+        category: "Family & In-Laws",
+        title: "My husband secretly lent his brother $8,000 from our baby emergency fund without asking me",
+        orig: "My husband and I spent two years saving $10,000 in a joint account strictly for our baby's birth and medical bills.\nYesterday I logged in to pay a hospital deposit and saw the balance had dropped to $2,000.\nWhen I asked my husband what happened, he admitted he wired $8,000 to his younger brother to help pay off car debt—and promised his brother would 'pay us back next year.'\nI am seven months pregnant and feel completely betrayed. Am I right to demand he get the money back immediately?",
+        aftermath: [
+          "I told my husband clearly that taking money from our baby's medical fund without discussing it with me was a major betrayal of our marriage.",
+          "That evening, he called his brother and explained that the money was needed for our upcoming delivery and had to be returned.",
+          "His brother sold his extra motorcycle that weekend and wired $6,500 back on Monday, with a written plan to pay the remaining $1,500 before my due date.",
+          "We also moved our baby fund into an account that requires both of our signatures for any transfer."
+        ],
+        q: "Should married couples require both partners' agreement before lending large sums to family?"
+      },
+      {
+        category: "Hidden Phones",
+        title: "I found a hidden calculator app on my wife's phone that was actually a locked photo vault",
+        orig: "While helping my wife clear storage space on her phone so she could update her apps, I noticed two calculator icons in her app list.\nOne worked like a normal calculator, while the second asked for a four-digit PIN code.\nWhen I asked her calmly what the second calculator app was for, her hands started shaking and she snatched her phone back out of my hand.\nShe locked herself in the bathroom for twenty minutes before coming out and saying she had already deleted it.\nWhat do you do when your partner deletes the evidence right in front of you?",
+        aftermath: [
+          "I told her calmly that deleting the app in the bathroom answered my question just as clearly as seeing the photos would have.",
+          "After two days of silence, she finally confessed she had been swapping private photos and messages with an old college friend for four months.",
+          "She offered to let me check her phone anytime, but I realized I did not want to spend my life acting like a detective in my own home.",
+          "We separated peacefully last week, and I feel a huge weight lifted off my shoulders."
+        ],
+        q: "When someone deletes hidden messages before you see them, is trust already gone?"
+      },
+      {
+        category: "Divorce & Regret",
+        title: "I broke up with my fiancé because he worked a modest trade job—now he owns his own company while I am stuck in debt",
+        orig: "Three years ago, I ended my engagement to a kind, hardworking electrician because my friends convinced me I deserved someone with a 'corporate title.'\nHe was heartbroken when I returned his ring, telling me he was building something for our future and just needed time.\nI went on to date a guy in finance who leased luxury cars he could not afford and left me with $18,000 in shared credit card debt.\nYesterday I saw a local news feature praising my ex-fiancé's growing electrical business and community charity work.\nWhy do we judge people by job titles instead of character?",
+        aftermath: [
+          "Seeing how well he is doing made me take a hard look at my own priorities and the shallow advice I used to listen to.",
+          "I did not try to message him or ask for a second chance—he is engaged to a wonderful woman now and deserves every bit of his happiness.",
+          "Instead, I cut up my credit cards, took on a weekend side job to pay off my debt, and stopped letting social media define what a 'good partner' looks like.",
+          "Sharing my story here is my reminder to anyone dating today: loyalty and work ethic matter way more than flashy titles."
+        ],
+        q: "Have you ever seen someone reject a good partner over money or job status?"
+      },
+      {
+        category: "Work Secrets",
+        title: "My wife's boss gave her a $1,200 designer handbag for her birthday—and told her not to tell me",
+        orig: "My wife came home from work yesterday carrying a luxury shopping bag with a $1,200 designer handbag inside.\nShe told me her married boss bought it as a 'thank-you bonus' for finishing a big project—and admitted he asked her not to mention it to me so I wouldn't get the wrong idea.\nWe have been married five years, and no boss has ever bought her an expensive personal gift like that.\nWould you ask her to return the bag to keep clear boundaries at work?",
+        aftermath: [
+          "I sat down with my wife and asked her one simple question: 'If a gift requires hiding it from your husband, is it really a professional bonus?'",
+          "She thought about it quietly and agreed that her boss asking her to keep a secret from me crossed a line.",
+          "The next morning, she brought the unopened bag back to his office and thanked him politely while saying she could only accept official company bonuses.",
+          "Her boss backed off immediately, and my wife appreciated having a partner who spoke up calmly without losing his temper."
+        ],
+        q: "Should an employee return an expensive personal gift from a married boss?"
+      },
+      {
+        category: "Family & In-Laws",
+        title: "My sister-in-law brought her three uninvited kids to our adults-only anniversary dinner—and expected us to pay",
+        orig: "My husband and I booked a quiet, adults-only restaurant for our fifth anniversary and invited just his brother and sister-in-law to celebrate.\nWhen they arrived, they brought all three of their young kids without asking—even though the restaurant didn't even have high chairs or a kids' menu.\nThe kids spilled drinks and cried through the entire meal, and when the bill came, my sister-in-law pushed it toward my husband saying, 'Happy anniversary!'",
+        aftermath: [
+          "My husband looked at the $340 bill, calmly asked the server to split the check in half, and handed his brother their exact portion.",
+          "His sister-in-law looked shocked and complained that 'family treats family,' to which my husband replied that we had planned an adults-only night and never agreed to host five extra guests.",
+          "They paid their half quietly and left right after dessert.",
+          "We went back to the same restaurant alone the next weekend and finally got the peaceful anniversary dinner we wanted."
+        ],
+        q: "Was splitting the bill right down the middle the fair thing to do?"
+      },
+      {
+        category: "Hidden Phones",
+        title: "My boyfriend's 'mute notifications' setting hid forty messages from his ex-girlfriend",
+        orig: "Whenever my boyfriend handed me his phone to look at a funny video, his screen looked completely quiet.\nYesterday I opened his messaging app to send myself a photo from our hike and noticed a muted chat thread pinned at the bottom.\nIt was his ex-girlfriend—and they had sent over forty messages back and forth that very morning while we were eating breakfast together.\nHe says they are 'just catching up as friends,' so why mute the notifications?",
+        aftermath: [
+          "I asked him directly why he muted a 'harmless friend' if there was nothing to hide.",
+          "At first he tried to say he didn't want to bother me, until I pointed out that hiding messages on purpose is the exact definition of sneaking around.",
+          "When I asked to read the messages together, he admitted his ex had been flirting and he hadn't shut it down because he liked the ego boost.",
+          "He deleted her contact in front of me, and we set a clear rule: no secret or muted chats with exes."
+        ],
+        q: "Is muting an ex's chat thread already a form of cheating?"
+      },
+      {
+        category: "Divorce & Regret",
+        title: "I cheated once five years ago, confessed right away, and my husband stayed—but he still brings it up in every fight",
+        orig: "Five years ago, I made the worst mistake of my life during a lonely period and kissed a coworker at a conference.\nI confessed to my husband the very next day, quit my job, and went to therapy to rebuild his trust.\nHe chose to stay and forgive me, yet five years later, whenever we disagree about money or chores, he throws that mistake back in my face.\nHow long do you pay for a mistake after your partner says they forgave you?",
+        aftermath: [
+          "I finally told my husband through tears that I would own my mistake forever, but I could not live in a marriage where forgiveness was only temporary.",
+          "Hearing that made him realize he had never truly processed his anger—he had just buried it until he felt stressed.",
+          "We booked three sessions with a marriage counselor specifically to close that chapter properly.",
+          "For the first time in years, we can disagree about normal life without bringing up five years ago."
+        ],
+        q: "If you choose to forgive a partner's mistake, should you stop bringing it up in future arguments?"
+      },
+      {
+        category: "Work Secrets",
+        title: "I caught my husband's coworker texting him 'Wish I was waking up next to you' at 6:30 AM",
+        orig: "My husband's phone buzzed on the nightstand at 6:30 AM while he was still asleep.\nI glanced over expecting an alarm and saw a preview message from a woman on his project team: 'Wish I was waking up next to you instead of this cold hotel bed.'\nThey were supposed to be leading a joint presentation together at 9:00 AM.\nWould you wake him up right then or wait until he comes home from work?",
+        aftermath: [
+          "I woke him up right then, held his phone up so he could see the lock screen, and asked him to explain.",
+          "He panicked and claimed she 'sent it to the wrong person,' until I asked him to call her on speakerphone in front of me to clear it up.",
+          "He refused to make the call, which told me everything I needed to know.",
+          "I asked him to pack a bag and stay at a hotel himself while I called a divorce attorney that morning."
+        ],
+        q: "Asking him to call her on speakerphone—smart test or unnecessary?"
+      },
+      {
+        category: "Family & In-Laws",
+        title: "My parents offered to pay for our wedding—then handed us a guest list with 95 of their own friends",
+        orig: "My fiancé and I wanted a small, cozy wedding with 50 of our closest friends and family.\nMy parents kindly offered to cover the catering bill, which we gratefully accepted.\nYesterday my mom handed me an envelope with 95 names of her tennis club friends, old neighbors, and business contacts—leaving almost no seats for my fiancé's family.\nWhen I asked if we could trim their list down to 25 guests, my mom said, 'Whoever pays for the party picks the guests.'",
+        aftermath: [
+          "My fiancé and I talked it over that night and decided our wedding day belonged to us, not a social club.",
+          "The next morning, I thanked my parents sincerely for their generous offer—and gently returned their check so we could pay for our own 50-person dinner.",
+          "My mom was upset for two days before realizing we were serious about keeping the wedding small and meaningful.",
+          "We ended up having the exact intimate celebration we dreamed of, without a single stranger in our wedding photos."
+        ],
+        q: "Was returning the parents' wedding money the smartest way to keep control of the guest list?"
+      },
+      {
+        category: "Hidden Phones",
+        title: "My wife uses 'vanish mode' on Instagram messages every time she chats with her personal trainer",
+        orig: "My wife started working with a new personal trainer three months ago and talks about him constantly.\nYesterday she asked me to reply to a text from her mom while she was driving, and I accidentally swiped into her Instagram inbox.\nHer entire chat thread with her trainer was set to 'Vanish Mode,' meaning every message disappears the second it is read.\nWhy would a married woman need disappearing messages with her gym trainer?",
+        aftermath: [
+          "I handed her phone back calmly and asked her why her trainer's messages were set to vanish automatically.",
+          "She hesitated, admitted he had been sending flirty compliments after workouts, and said she turned on vanish mode so I wouldn't get upset if I saw them.",
+          "I explained that hiding flirting instead of shutting it down is how trust breaks.",
+          "She switched to a female trainer the next week and turned off disappearing messages completely."
+        ],
+        q: "Is using disappearing messages with someone of the opposite sex ever innocent?"
+      },
+      {
+        category: "Divorce & Regret",
+        title: "My husband walked out without warning after 14 years—and six months later asked to come home because 'living alone is hard'",
+        orig: "Six months ago, my husband of fourteen years packed his bags on a random Sunday and said he needed to 'find himself' because marriage felt too heavy.\nI cried for weeks, handled all the bills alone, and slowly rebuilt my confidence with help from my friends.\nYesterday he showed up at my door with flowers saying living in a tiny apartment alone was lonely and he missed my cooking and company.\nPart of me misses our history, while another part feels like he only wants his comfort back.",
+        aftermath: [
+          "I invited him to talk on the porch instead of inside the house and asked him what had actually changed besides him missing free laundry and home-cooked meals.",
+          "He couldn't give me a single real answer—he hadn't gone to therapy or reflected on why he abandoned me without a conversation.",
+          "I realized I had already survived the hardest part of losing him, and taking him back out of habit would only hurt me twice.",
+          "I told him kindly to keep the flowers and focus on growing up on his own."
+        ],
+        q: "When a spouse walks out without warning, should you ever let them walk right back in?"
+      },
+      {
+        category: "Work Secrets",
+        title: "I saw my fiancé's Slack messages with his coworker joking about how 'boring' I am compared to their office banter",
+        orig: "My fiancé left his work laptop open on our coffee table while stepping outside to take a call.\nA desktop notification popped up from a female coworker saying: 'Still can't believe you're going home to watch baking shows instead of coming to trivia with us!' followed by his reply: 'Tell me about it, she's pretty boring lately.'\nSeeing the man I am about to marry mock me to another woman hurt worse than anything I have ever felt.",
+        aftermath: [
+          "When he walked back inside, I didn't yell—I simply repeated his exact message word for word and asked if that was how he truly felt about me.",
+          "He turned bright red and tried to say he was 'just trying to fit in with the team,' which only made me feel worse.",
+          "I told him a partner who trades your dignity for cheap laughs at work is not ready to be a husband.",
+          "We called off our engagement last week, and my friends immediately reminded me how fun and vibrant I actually am."
+        ],
+        q: "How would you react if you caught your partner mocking you to a coworker?"
+      },
+      {
+        category: "Family & In-Laws",
+        title: "My husband expects me to host his entire family of 14 people every Sunday while he watches football on the couch",
+        orig: "Every Sunday for the past two years, my husband invites his parents, siblings, and nieces over to our house for dinner.\nI spend all Saturday grocery shopping and all Sunday cooking and washing dishes while he sits on the couch watching sports with his brothers.\nLast Sunday I went on strike—I ordered one pizza for myself, took a long bath, and left the kitchen empty when everyone arrived at 5 PM.",
+        aftermath: [
+          "When fourteen hungry relatives walked into a quiet kitchen, my husband scrambled to order takeout on his own card and spent $220.",
+          "After everyone left, he was annoyed at first—until I showed him the six hours of receipts and prep work I had been doing alone every weekend.",
+          "He finally admitted he had taken my effort completely for granted.",
+          "Now we host family dinner once a month instead of every week, and he handles all the shopping and cleanup."
+        ],
+        q: "Going on strike for Sunday dinner—fair wake-up call or too harsh?"
+      },
+
+      // #31 - #100 (70 ADDITIONAL STORIES CURRENTLY WAITING FOR 2-WEEK UPDATES)
+      {
+        category: "Hidden Phones",
+        title: "My husband bought a brand-new privacy screen protector so I can't see his phone when we sit next to each other on the couch",
+        orig: "My husband has never cared about phone accessories in the eight years we have been together.\nYesterday he came home with a dark privacy screen protector that turns his phone completely black unless you look at it straight on.\nWhen I teased him about becoming a secret agent, he snapped that he 'just likes his privacy' and angled his body away from me on the sofa.\nAm I reading too much into a screen protector, or is that a classic sign he is hiding messages?"
+      },
+      {
+        category: "Divorce & Regret",
+        title: "I pushed away a loving partner because I was scared of commitment—now he is engaged to someone who appreciates him",
+        orig: "Two years ago I dated a man who treated me with endless patience, cooked for me when I was sick, and wanted to build a future together.\nWhenever things got serious, I picked tiny fights and eventually broke up with him because I convinced myself I wasn't ready.\nYesterday I saw his engagement announcement online, and the woman he is marrying looks genuinely joyful.\nHow do you let go of the regret when you know you were the one who ruined a good thing?"
+      },
+      {
+        category: "Work Secrets",
+        title: "My boyfriend spends every lunch break sitting in his car talking on the phone with a female coworker",
+        orig: "My boyfriend works near my office, so I surprised him with his favorite sandwich during his lunch break yesterday.\nWhen I walked into the parking garage, I saw him sitting in his driver's seat laughing on speakerphone with a woman from his department.\nThe second he saw me through the window, he hung up fast and claimed he was 'just checking on a delivery.'\nWhy hang up in a panic if it was just a normal work call?"
+      },
+      {
+        category: "Family & In-Laws",
+        title: "My mother-in-law keeps 'accidentally' calling me by my husband's ex-girlfriend's name at every family dinner",
+        orig: "My husband and I have been married for two years, yet his mom still calls me by his ex-girlfriend's name at least twice every family gathering.\nShe always laughs lightly and says, 'Oh, sorry, you two just look so much alike!' even though we look nothing alike.\nMy husband says his mom is just forgetful and tells me to ignore it, but it feels deliberate every time.\nShould I politely correct her out loud next time or let it slide?"
+      },
+      {
+        category: "Hidden Phones",
+        title: "I saw a delivery notification on my fiancé's phone for flowers sent to an address I don't recognize",
+        orig: "My fiancé left his phone on the kitchen island while washing dishes, and a banner popped up from a local florist: 'Your bouquet has been delivered to 418 Oak Avenue!'\nMy birthday isn't for four months, and neither his mom nor his sister lives anywhere near Oak Avenue.\nWhen I casually asked how his day went, he didn't mention buying flowers for anyone.\nHow would you bring up an address like that without sounding like you were snooping?"
+      },
+      {
+        category: "Divorce & Regret",
+        title: "My wife asked for a divorce because she felt 'uninspired'—now she asks me to help pay her rent every month",
+        orig: "Eight months ago, my wife ended our nine-year marriage because she said living a quiet suburban life felt 'uninspired' and she wanted freedom.\nI respected her decision, divided our savings fairly, and focused on raising our daughter.\nNow she realizes how expensive living alone is and texts me twice a month asking if I can help cover her rent or car repairs.\nAm I wrong for telling her gently that financial help ended when she chose to leave?"
+      },
+      {
+        category: "Work Secrets",
+        title: "My husband suddenly started dressing up and wearing expensive cologne just to work in a warehouse",
+        orig: "For six years my husband wore old t-shirts and sneakers to his warehouse supervisor job.\nOver the past month, he started ironing button-down shirts, styling his hair, and spraying expensive cologne every morning at 6:30 AM.\nWhen I complimented him and asked why the sudden upgrade, he got flustered and said he 'just wanted to look professional.'\nWould you trust that answer or pay closer attention?"
+      },
+      {
+        category: "Family & In-Laws",
+        title: "My husband gave his sister our spare bedroom for 'two weeks'—and she has been living with us rent-free for five months",
+        orig: "Back in summer, my husband asked if his younger sister could stay in our guest room for two weeks while she looked for an apartment.\nFive months later, she has not applied for a single job, leaves dirty dishes in the sink all day, and eats all the groceries I buy.\nWhenever I ask my husband to set a move-out date, he says I am being 'cold toward family.'\nHow do you get your own home back without ruining your marriage?"
+      },
+      {
+        category: "Hidden Phones",
+        title: "My partner deleted our relationship photos from his Instagram grid so 'his profile looks cleaner for work'",
+        orig: "My partner of three years archived every single photo of us together on his Instagram account yesterday.\nWhen I noticed and asked why, he claimed he wanted his profile to look 'more professional for job recruiters'—even though his account is private and filled with party photos with his friends.\nIt feels like he is trying to look single online. Would you let that slide?"
+      },
+      {
+        category: "Divorce & Regret",
+        title: "I ended things with a great guy because my friends thought he was 'too quiet'—now I realize he was the only genuine person I dated",
+        orig: "Last year I dated a thoughtful, gentle man who listened carefully and remembered every small detail I shared.\nAfter two months, my friends teased that he wasn't flashy enough at parties, and I let their opinions talk me into ending things.\nSix months later, I realize those same friends barely check in on me while he was always there.\nWhy is it so hard to trust our own judgment when dating?"
+      },
+      {
+        category: "Work Secrets",
+        title: "I found a shared Spotify playlist between my husband and his female coworker titled 'Late Night Drive'",
+        orig: "While using my husband's Spotify account to play music in our kitchen, I saw a collaborative playlist he created with a woman from his office.\nIt had forty romantic slow songs and was titled 'Late Night Drive'—updated just two days ago at 11:40 PM.\nHe told me he went to bed at 10:00 PM that night.\nIs a shared romantic playlist enough reason to confront him?"
+      },
+      {
+        category: "Family & In-Laws",
+        title: "My fiancé wants his mom to come along on the first three days of our honeymoon because 'she has never seen the ocean'",
+        orig: "We are two months away from our wedding, and my fiancé just asked if his mom could join us for the first three days of our beach honeymoon.\nHe says she has never seen the ocean and promises she will stay in her own hotel room.\nI love his mom, but I do not want a chaperone on our honeymoon. How do I say no kindly?"
+      },
+      {
+        category: "Hidden Phones",
+        title: "My boyfriend turns off his phone's Wi-Fi and location sharing every Friday night from 8 PM to midnight",
+        orig: "My boyfriend and I share our phone locations for safety when driving late at night.\nFor the past four Fridays, his location suddenly freezes at 8:00 PM and his phone goes straight to voicemail until midnight—when he claims his 'battery died.'\nYet every Saturday morning his phone is at 92% battery without being plugged in.\nHow would you call out an excuse that doesn't add up?"
+      },
+      {
+        category: "Divorce & Regret",
+        title: "I divorced my wife because I thought life after 40 would be full of exciting new options—and realized nobody cares like she did",
+        orig: "At 42, I convinced myself my 15-year marriage had grown stale and asked my wife for a divorce so I could start fresh.\nShe cried, asked me to reconsider for our family, and eventually signed the papers peacefully.\nOne year later, dating feels exhausting and shallow, while she is thriving and surrounded by people who love her.\nIf you walked away from a loyal spouse, do you just accept the loneliness you chose?"
+      },
+      {
+        category: "Work Secrets",
+        title: "My wife went to a 'work happy hour' and came home wearing a men's oversized hoodie she claimed belonged to a female friend",
+        orig: "My wife got home from an office happy hour at midnight wearing a thick men's XL university hoodie over her dress.\nWhen I asked whose hoodie it was, she said her female coworker lent it to her because the bar air conditioning was cold.\nThe tag inside had a man's last name written in marker—a guy from her accounting department.\nWhy lie about borrowing a jacket if nothing happened?"
+      },
+      {
+        category: "Family & In-Laws",
+        title: "My mother-in-law rearranged our entire kitchen while babysitting and threw away spices she said were 'unhealthy'",
+        orig: "My husband and I went out for a rare date night while his mom watched our toddler.\nWhen we came home, she had reorganized every cabinet in my kitchen and thrown out $60 worth of cooking oils and spices because she read an article saying they were bad for us.\nMy husband told me to just say thank you since she babysat for free.\nAm I wrong to feel disrespected in my own kitchen?"
+      },
+      {
+        category: "Hidden Phones",
+        title: "I saw an Uber receipt in my husband's email for a 2:15 AM ride from a downtown bar he swore he never went to",
+        orig: "We use a shared email address for household receipts and travel bookings.\nYesterday an Uber receipt popped up showing a 2:15 AM pickup from a downtown lounge on a night he told me he was asleep at his brother's house.\nWhen I showed him the receipt, he claimed his friend used his Uber account.\nWould you buy that excuse?"
+      },
+      {
+        category: "Divorce & Regret",
+        title: "I took my boyfriend's kindness for granted for three years until the day he quietly stopped trying",
+        orig: "For three years my boyfriend planned every date, checked in on my day, and apologized first after every disagreement.\nI got so used to him chasing me that I barely thanked him or planned anything in return.\nLast week he sat me down calmly and said he was tired of loving someone who treated him like an obligation—and ended things.\nNow that he is gone, I finally see how much he carried our relationship."
+      },
+      {
+        category: "Work Secrets",
+        title: "My fiancé's female coworker texts him heart emojis every time he helps her with a spreadsheet",
+        orig: "I was sitting next to my fiancé while he showed me photos on his phone when a work message popped up from a woman on his team with three red heart emojis.\nHe laughed it off saying 'she sends hearts to everyone in the office.'\nEven if she does, shouldn't an engaged man keep professional boundaries?"
+      },
+      {
+        category: "Family & In-Laws",
+        title: "My husband expects me to spend every holiday with his parents and never visits my family three hours away",
+        orig: "For five years of marriage, we have spent every Thanksgiving and Christmas at my in-laws' house because his mom gets upset if we miss a year.\nMeanwhile, my parents live three hours away and have only hosted us once.\nWhen I told my husband we are alternating holidays starting this year, he accused me of breaking family tradition.\nIs alternating holidays every year the only fair compromise?"
+      },
+      {
+        category: "Hidden Phones",
+        title: "My girlfriend keeps her phone on 'Do Not Disturb' 24 hours a day whenever we are together",
+        orig: "Whenever my girlfriend and I spend the evening together, her phone never makes a single sound or lights up.\nYet the moment she steps into another room, I hear her typing nonstop.\nWhen I asked lightly why her phone is always on Do Not Disturb around me, she said she 'just wants to be present with me.'\nSweet gesture or hiding notifications?"
+      },
+      {
+        category: "Divorce & Regret",
+        title: "I left a loyal partner because we argued about small chores—now I realize I threw away gold over dirty dishes",
+        orig: "Two years ago I ended a five-year relationship because I got frustrated about small everyday habits like leaving shoes by the door.\nHe was honest, faithful, and supported me through losing my job.\nNow I realize every couple has small habits to work through, and loyalty is rare.\nHave you ever walked away over small things you wish you had talked through?"
+      },
+      {
+        category: "Work Secrets",
+        title: "My husband's 'emergency late meeting' lasted three hours at a restaurant ten minutes from our house",
+        orig: "My husband texted me at 6:00 PM saying he was stuck in an emergency client meeting at his office downtown.\nAt 7:30 PM, my sister walked into a quiet Italian restaurant near our neighborhood and saw him sitting in a corner booth laughing with a woman from his office.\nWhen he came home at 9:15 PM complaining about traffic from downtown, I didn't say a word yet.\nHow should I bring this up tonight?"
+      },
+      {
+        category: "Family & In-Laws",
+        title: "My brother-in-law expects us to babysit his kids every weekend for free while he and his wife go on trips",
+        orig: "Over the past three months, my husband's brother has dropped his two kids off at our house four different weekends so he and his wife can take couples trips.\nThey never ask in advance—they just say 'the cousins miss each other!' and leave before we can say no.\nThis Friday they texted saying they are dropping the kids off at 4 PM again.\nHow do we say no firmly without starting a family feud?"
+      },
+      {
+        category: "Hidden Phones",
+        title: "I found a burner email account signed in on our shared desktop computer with receipts for hotel stays",
+        orig: "While trying to log into my own email on our home desktop computer, Google auto-filled an email address I had never seen before using my husband's initials.\nOut of curiosity I clicked it, and the inbox was filled with confirmation emails for weekend hotel bookings in our own city.\nHe has never traveled locally for work.\nWhat is your first move when you find clear proof like this?"
+      },
+      {
+        category: "Divorce & Regret",
+        title: "I kept delaying marriage for seven years until my girlfriend finally packed up and found someone sure about her",
+        orig: "For seven years my girlfriend stood by me while I kept saying 'let's wait until I get my next promotion' before getting engaged.\nShe never pressured me—she just quietly stopped bringing it up last winter and moved out in spring.\nYesterday I heard she is engaged to a guy she met eight months ago, and it hit me that I wasted seven years of a loyal woman's life."
+      },
+      {
+        category: "Work Secrets",
+        title: "My wife and her male coworker have a private inside joke nickname for each other that neither of them will explain",
+        orig: "At my wife's company summer party, a guy from her department walked up, tapped her shoulder, and called her by a nickname I have never heard in ten years of marriage.\nWhen I asked what the nickname meant, both of them looked awkward and changed the subject.\nWhy keep a harmless office joke a secret from your spouse?"
+      },
+      {
+        category: "Family & In-Laws",
+        title: "My mother-in-law gave our newborn baby a first haircut without asking us while watching him for two hours",
+        orig: "I left our ten-month-old son with his grandma for two hours while I went to a dentist appointment.\nWhen I came back, she had cut off all his baby curls because she thought his hair looked 'messy.'\nI cried the whole drive home, and my husband told me I was overreacting because 'hair grows back.'\nWould you trust her to babysit alone again after crossing a line like that?"
+      },
+      {
+        category: "Hidden Phones",
+        title: "My partner has an entire second Instagram account that follows only local models and his exes",
+        orig: "While setting up a new phone for my boyfriend, Instagram asked which saved account he wanted to log into—and showed a second username I had never seen.\nWhen I looked it up from my own phone, it was a private account following hundreds of local women and three of his ex-girlfriends.\nHe claims he 'forgot that account existed,' even though he liked a photo from it yesterday."
+      },
+      {
+        category: "Divorce & Regret",
+        title: "I chose my career over my marriage for five straight years—and came home to an empty house on our anniversary",
+        orig: "Every time my wife asked me to take a weekend off or put my work laptop away at dinner, I told her I was doing it 'for our future.'\nI missed three anniversaries and two family vacations because I couldn't say no to my boss.\nLast month I came home to a folded letter on the table saying she was tired of being married to an empty chair.\nHow do you win someone back when work was always your excuse?"
+      },
+      {
+        category: "Work Secrets",
+        title: "My fiancé insisted on driving his female coworker home every night even though she lives thirty minutes in the opposite direction",
+        orig: "My fiancé told me he was giving a new coworker rides home after work because her car was in the shop.\nTwo weeks later, he is still driving thirty minutes out of his way every night—making him an hour late for dinner with me—and she hasn't even taken her car to a mechanic yet.\nAm I wrong to ask him to let her take a rideshare?"
+      },
+      {
+        category: "Family & In-Laws",
+        title: "My husband's parents still have full access to his personal bank account and question every purchase we make",
+        orig: "My husband and I are thirty years old, yet his parents are still joint owners on his main checking account from college.\nLast week his mom called to ask why we spent $140 at a nice restaurant when we should be saving.\nWhen I asked my husband to open our own private married account, he said his parents would feel hurt.\nShould married couples ever share bank access with parents?"
+      },
+      {
+        category: "Hidden Phones",
+        title: "My wife takes her phone into the shower inside a waterproof ziplock bag every single morning",
+        orig: "For the past two months, my wife has started putting her phone inside a clear ziplock bag and taking it into the bathroom every time she showers.\nShe says she 'just likes listening to podcasts,' even though we have a Bluetooth speaker right on the bathroom counter.\nWould that make you suspicious?"
+      },
+      {
+        category: "Divorce & Regret",
+        title: "I broke off my engagement because my partner wanted a quiet life in our hometown—now big city life feels lonely",
+        orig: "Two years ago I ended my engagement because my fiancé wanted to buy a house near our families while I wanted to chase a fast-paced life across the country.\nI got the city apartment and the busy social calendar, yet every night I miss coming home to someone who truly knew my heart.\nIs it fair to reach out after two years, or should I let him keep his peace?"
+      },
+      {
+        category: "Work Secrets",
+        title: "I saw a calendar invite on my husband's work schedule titled 'Strategy Lunch' at a wine bar two towns over",
+        orig: "My husband shares his work calendar with me so we can coordinate picking up our kids from school.\nYesterday I saw a two-hour afternoon block labeled 'Strategy Lunch' at a romantic wine bar forty minutes away from his office, with only one other person invited—a woman from his HR department.\nWould you ask him about it casually tonight?"
+      },
+      {
+        category: "Family & In-Laws",
+        title: "My sister-in-law expects us to pay for her flight and hotel to attend our destination wedding",
+        orig: "My fiancé and I planned a small beach wedding and told all guests two years in advance so anyone who wanted to come could save up.\nNow his sister says she refuses to attend unless we pay $1,800 for her flight and resort room—even though she just bought a new designer bag last week.\nShould we hold firm on our budget?"
+      },
+      {
+        category: "Hidden Phones",
+        title: "My boyfriend's 'frequently used emojis' are all heart eyes and kiss faces he never sends to me",
+        orig: "My boyfriend only ever sends me a thumbs-up or a regular smiley face when we text.\nYesterday he handed me his phone to type a reply in our family group chat, and his keyboard's recently used emojis were full of blowing kisses, red roses, and heart eyes.\nWho is he sending those to if not his girlfriend of two years?"
+      },
+      {
+        category: "Divorce & Regret",
+        title: "I divorced a gentle, faithful husband because I mistook calm stability for boredom—and regret it every day",
+        orig: "After eight years of marriage, I convinced myself that because we rarely had dramatic highs and lows, we had fallen out of love.\nI asked for a divorce despite him begging to work on things.\nOne year later, I realize calm stability is the rarest gift in the world, and I traded it for nothing."
+      },
+      {
+        category: "Work Secrets",
+        title: "My wife works late every Thursday with a male colleague and always stops texting me back for three hours",
+        orig: "Every Thursday night, my wife says she has to stay late at the office to finish weekly reports with her project partner.\nFrom 6:00 PM to 9:00 PM, she never reads a single text from me, even though she normally replies within five minutes.\nWould you drop by her office with dinner one Thursday to see if they are actually working?"
+      },
+      {
+        category: "Family & In-Laws",
+        title: "My mother-in-law compares my cooking and housekeeping to my husband's ex-wife every time she visits",
+        orig: "Every time my mother-in-law comes over, she drops comments like, 'His first wife always made homemade bread from scratch' or 'She kept the windows spotless.'\nMy husband sits quietly and changes the topic instead of defending me.\nHow do you shut down comparisons like that once and for all?"
+      },
+      {
+        category: "Hidden Phones",
+        title: "I found a receipt in my fiancé's wallet for two movie tickets on a night he told me he had food poisoning",
+        orig: "Last Friday my fiancé canceled our dinner date saying he had terrible food poisoning and needed to stay in bed all night.\nYesterday I grabbed cash from his wallet for parking and saw a paper movie stub from Friday at 8:15 PM for two adult tickets.\nWhy fake being sick just to go to the movies behind my back?"
+      },
+      {
+        category: "Divorce & Regret",
+        title: "I hid credit card debt from my wife for three years—and she filed for divorce the day she found the statements",
+        orig: "Instead of telling my wife I was struggling to cover expenses, I opened three secret credit cards and ran up $28,000 in debt.\nShe found the statements while organizing our tax papers last week.\nShe said it wasn't even the money—it was realizing I could lie to her face every single day for three years."
+      },
+      {
+        category: "Work Secrets",
+        title: "My husband's female intern asked him to be her 'plus one' to her cousin's wedding because 'she doesn't know anyone else'",
+        orig: "My husband came home laughing and told me his 23-year-old intern asked him to accompany her to a weekend wedding next month.\nHe says he hasn't answered her yet, which shocked me—why wasn't his answer an immediate 'No, I'm married'?"
+      },
+      {
+        category: "Family & In-Laws",
+        title: "My husband lends money to his friends every month while telling me we need to cut back on groceries",
+        orig: "For six months my husband has asked me to buy store-brand groceries and skip family outings so we can pay off bills.\nYesterday I saw his Venmo history—he has sent over $1,500 to his buddies for concert tickets and weekend trips without getting paid back.\nHow would you handle this double standard?"
+      },
+      {
+        category: "Hidden Phones",
+        title: "My girlfriend refuses to take a single photo with me on her phone camera—only on mine",
+        orig: "We have been dating for ten months and go on great dates every weekend.\nYet every time we take a selfie, she insists we use my phone instead of hers, and she never saves any pictures of us to her own camera roll.\nAm I overthinking it, or is she keeping her phone clean for someone else?"
+      },
+      {
+        category: "Divorce & Regret",
+        title: "I walked away from a supportive fiancé over a small disagreement about where to live—and miss him every single day",
+        orig: "Two years ago my fiancé got a great job transfer two hours away, and I refused to move because I didn't want to leave my favorite coffee shops and routine.\nWe broke up amicably, yet two years later my routine feels empty while he built a warm home in the new city.\nWhy do we hold onto stubborn pride until it costs us the person we love?"
+      },
+      {
+        category: "Work Secrets",
+        title: "I noticed my wife's Apple Watch fitness tracker showed her heart rate spiking at 11:30 PM on a night she said she went to bed at 9",
+        orig: "My wife shares her fitness rings with me so we can cheer each other on during workouts.\nLast night she texted me at 9:15 PM saying she was exhausted and going straight to sleep.\nThis morning I noticed her watch logged 45 minutes of brisk walking and elevated heart rate between 11:00 PM and midnight.\nWould you ask her where she went last night?"
+      },
+      {
+        category: "Family & In-Laws",
+        title: "My father-in-law expects us to spend our entire two-week vacation helping him renovate his house",
+        orig: "My husband and I saved all year for two weeks off work.\nWhen we arrived at his parents' house for a three-day visit, his dad handed us paint rollers and told us we were spending the whole two weeks remodeling his garage.\nMy husband feels too guilty to say no—how do we protect our vacation?"
+      },
+      {
+        category: "Hidden Phones",
+        title: "My partner's 'spam folder' in his email had dozens of replies from a woman he met at a conference",
+        orig: "While helping my husband look for a missing airline confirmation in his email spam folder, I saw a thread of twenty emails from a woman he met at a trade show last month.\nHe had set up a filter so all her messages skipped his main inbox and went straight to spam where I wouldn't see them."
+      },
+      {
+        category: "Divorce & Regret",
+        title: "I let my family criticize my husband until he finally got tired of defending himself and left",
+        orig: "For five years, whenever my parents or sisters made snide remarks about my husband's income or background, I stayed silent to 'keep the peace.'\nLast month he packed his bags and told me he couldn't stay married to someone who never stood in his corner.\nI finally told my family off, but I fear I waited five years too late."
+      },
+      {
+        category: "Work Secrets",
+        title: "My boyfriend's coworker dropped him off at 1 AM after a 'work dinner' and lingered in his driveway for twenty minutes",
+        orig: "My boyfriend went out for a team celebration dinner and said a female coworker was giving him a ride home.\nI woke up at 1:15 AM and saw her car parked in our driveway with the engine running for twenty minutes before he finally walked inside.\nWhen I asked why they sat in the car so long, he said they were 'talking about office politics.'"
+      },
+      {
+        category: "Family & In-Laws",
+        title: "My mother-in-law invited herself on our family road trip and insisted on sitting in the front passenger seat",
+        orig: "My husband and I planned a six-hour road trip with our two kids, and his mom asked at the last minute if she could come along.\nWhen we loaded the car, she opened the front passenger door and told me I should sit in the back with the kids so she wouldn't get carsick.\nMy husband didn't say a word—should I have spoken up?"
+      },
+      {
+        category: "Hidden Phones",
+        title: "I saw a charge on my husband's Apple ID for a dating app subscription he says was 'an accidental renewal from four years ago'",
+        orig: "Our family iPad shares my husband's Apple ID for app downloads.\nYesterday a receipt email arrived for a three-month gold subscription to a dating app.\nHe swears it must have auto-renewed from before we met four years ago—even though subscriptions don't pause for four years and suddenly restart."
+      },
+      {
+        category: "Divorce & Regret",
+        title: "I ended a healthy three-year relationship because I thought 'real love should feel like a movie'—now I miss his steady kindness",
+        orig: "For three years my boyfriend made me laugh every morning, fixed anything that broke in my apartment, and always listened patiently.\nI broke up with him because our life felt 'too ordinary' compared to romance movies.\nSix months later, I realize ordinary kindness is what makes a real life beautiful."
+      },
+      {
+        category: "Work Secrets",
+        title: "My wife and her male boss have a private WhatsApp chat even though their entire company uses Microsoft Teams",
+        orig: "Every person at my wife's company communicates on Microsoft Teams for work.\nYet yesterday I saw she has a pinned WhatsApp chat with her married boss with disappearing messages turned on.\nWhy move work conversations off the company app onto a private disappearing chat?"
+      },
+      {
+        category: "Family & In-Laws",
+        title: "My husband's sister announced her engagement right in the middle of our wedding reception toast",
+        orig: "During our wedding dinner, my husband's sister stood up to give a toast—and spent thirty seconds wishing us luck before pulling out her hand and announcing she had just gotten engaged that morning.\nHalf the room crowded around her table while my husband and I sat alone at ours.\nWould you say something to her afterward or let karma handle it?"
+      },
+      {
+        category: "Hidden Phones",
+        title: "My boyfriend always deletes his recent calls list every single afternoon before coming home from work",
+        orig: "My boyfriend handed me his phone to call my mom yesterday while I was cooking, and I noticed his 'Recents' call log was completely empty.\nWhen I asked lightly why he clears his call history every day, he said he 'likes a tidy phone.'\nNobody deletes empty call logs every single day without a reason—right?"
+      },
+      {
+        category: "Divorce & Regret",
+        title: "I cheated emotionally with an ex over text, never met up, and lost the best partner I ever had when she found the messages",
+        orig: "For two months I vented about my marriage to my ex-girlfriend over late-night texts and told her I missed how easy things used to be.\nWe never met in person, so I convinced myself I wasn't cheating.\nWhen my wife found the messages, she said giving another woman my emotional loyalty hurt just as deeply—and left."
+      },
+      {
+        category: "Work Secrets",
+        title: "My fiancé took a half-day off work on Friday without telling me—and spent the afternoon at a waterfront cafe",
+        orig: "My fiancé told me he was swamped at the office all Friday afternoon.\nWhen I checked our shared credit card statement on Sunday, there was a $68 lunch charge at a waterfront cafe at 1:30 PM on Friday.\nWhen I asked who he took to lunch, he hesitated before claiming he 'went alone to clear his head.'"
+      },
+      {
+        category: "Family & In-Laws",
+        title: "My mother-in-law keeps telling our six-year-old son that 'Mommy works too much and doesn't have time for you'",
+        orig: "I work full-time as a nurse to help provide for our family while my mother-in-law watches our son after school.\nYesterday my six-year-old asked me sadly if I loved my job more than him because 'Grandma said Mommy is always too busy for us.'\nMy husband wants me to stay polite so we don't lose free childcare—what would you do?"
+      },
+      {
+        category: "Hidden Phones",
+        title: "I found a second key on my husband's keychain that doesn't open our house, his office, or his parents' place",
+        orig: "While moving my husband's car out of the driveway yesterday, I noticed a shiny new brass apartment key on his keyring.\nWhen I asked what the new key opened, he stumbled over his words and said it was 'for a storage locker at work'—even though his office uses electronic keycards.\nHow would you handle finding an unexplained house key?"
+      },
+      {
+        category: "Divorce & Regret",
+        title: "I refused to apologize after hurting my wife's feelings until she stopped caring altogether",
+        orig: "Whenever my wife told me something I said hurt her feelings, I argued back instead of simply saying 'I'm sorry.'\nOver three years, she stopped bringing up her feelings altogether and grew completely quiet.\nLast week she told me she didn't feel emotionally safe with me anymore and asked for a separation."
+      },
+      {
+        category: "Work Secrets",
+        title: "My wife's coworker sent her a bouquet of red roses at home with a card signed 'Thanks for always listening'",
+        orig: "A delivery driver dropped off a dozen red roses at our front door yesterday addressed to my wife.\nWhen I read the card, it was signed by a single guy from her sales team: 'Thanks for always listening—you're the best.'\nMy wife insists he is just grateful for work advice, yet red roses feel way too personal."
+      },
+      {
+        category: "Family & In-Laws",
+        title: "My husband expects me to pay half of all household bills even though he earns three times my salary",
+        orig: "My husband makes $165,000 a year while I earn $52,000 as a teacher.\nHe insists we split rent, groceries, and utilities strictly 50/50—leaving me with zero savings at the end of every month while he buys expensive gadgets and invests thousands.\nIs 50/50 fair when one spouse earns triple the other?"
+      },
+      {
+        category: "Hidden Phones",
+        title: "My girlfriend keeps her phone face-down under her pillow every single night while she sleeps",
+        orig: "For the past month, my girlfriend has stopped charging her phone on the nightstand and instead slides it underneath her pillow every night.\nShe says she 'doesn't want to miss her morning alarm,' even though she never did that during our first two years together.\nAm I wrong to think she is hiding late-night notifications?"
+      },
+      {
+        category: "Divorce & Regret",
+        title: "I broke up with a loyal girlfriend because I wanted to 'enjoy my twenties'—now at 32 I miss the love I threw away",
+        orig: "At 25, I had a faithful, kind girlfriend who loved me unconditionally.\nI ended things because my buddies convinced me I was settling down too young.\nSeven years later, dating feels exhausting and I still compare every woman I meet to the one I walked away from."
+      },
+      {
+        category: "Work Secrets",
+        title: "My husband suddenly volunteers to stay late at the office every single time his new female manager works the evening shift",
+        orig: "My husband used to complain whenever he had to work past 5:00 PM.\nEver since a new 29-year-old manager joined his branch last month, he suddenly volunteers to stay until 8:30 PM on the exact days she is scheduled.\nCoincidence, or is he chasing attention at work?"
+      },
+      {
+        category: "Family & In-Laws",
+        title: "My sister-in-law borrowed my designer dress without asking and returned it with a red wine stain",
+        orig: "While staying at our house for the weekend, my husband's sister went into my closet without asking and wore my favorite dress out to dinner.\nShe put it back on the hanger with a large red wine stain on the front and never said a word.\nWhen I asked her to pay for dry cleaning, she called me 'materialistic.'"
+      },
+      {
+        category: "Hidden Phones",
+        title: "I saw my fiancé's 'recently searched' list on Instagram was full of his ex-girlfriend's profile every single day",
+        orig: "My fiancé handed me his phone to search for a restaurant we wanted to try on Instagram.\nWhen I tapped the search bar, his top recent search was his ex-girlfriend from three years ago—meaning he checks her page almost daily.\nShould I ask why he is still looking her up three months before our wedding?"
+      },
+      {
+        category: "Divorce & Regret",
+        title: "I listened to toxic relationship advice online and tested my boyfriend until he finally walked away",
+        orig: "I kept seeing videos online telling women to 'test' their partner's loyalty by ignoring texts and picking fake fights to see if he would chase me.\nMy boyfriend was patient the first three times, then sat me down calmly and said he wanted an adult partnership, not mind games—and ended things.\nI regret letting internet advice ruin a genuine relationship."
+      }
+    ];
+
+    const GENERATED_STORIES = EXTRA_STORY_SEEDS.map((seed, index) => {
+      const storyNum = index + 11;
+      const hasUpdate = Array.isArray(seed.aftermath) && seed.aftermath.length > 0;
+      const slug = `case-${storyNum}-` + seed.title
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-+|-+$/g, '')
+        .slice(0, 42);
+
+      const readCount = (11.4 + ((storyNum * 1.7) % 19)).toFixed(1) + 'k reads';
+
+      return {
+        slug,
+        category: seed.category,
+        reads: readCount,
+        readTime: hasUpdate ? "3 min read" : "2 min read",
+        hasUpdate,
+        contributor: hasUpdate ? "Reader Story • 2-Week Update" : "Reader Story • Waiting for 2-Week Update",
+        feedTitle: seed.title,
+        originalStory: seed.orig,
+        aftermathTitle: hasUpdate
+          ? `Two Weeks Later: What Happened After "${seed.title.slice(0, 58)}..."`
+          : `Waiting for 2-Week Update: ${seed.title}`,
+        aftermathParagraphs: hasUpdate ? seed.aftermath : [],
+        pollQuestion: seed.q || "What would you have done in this exact situation?",
+        pollOptions: [
+          { label: "Confront calmly right away with the facts", votes: 620 + (storyNum * 17) },
+          { label: "Wait quietly and gather more proof first", votes: 490 + (storyNum * 13) },
+          { label: "Walk away without wasting time arguing", votes: 340 + (storyNum * 9) }
+        ]
+      };
+    });
+
+    const BASE_STORIES = [...CORE_STORIES, ...GENERATED_STORIES];
+
+    // =========================================================================
+    // 2. STATE MANAGEMENT (LOCALSTORAGE + URL ROUTING + THEME + PAGINATION)
+    // =========================================================================
+    const STORAGE_KEYS = {
+      PENDING: 'asksoren_v3_pending_queue',
+      APPROVED: 'asksoren_v3_approved_stories',
+      VOTES: 'asksoren_v3_poll_votes',
+      PIN: 'asksoren_v3_admin_pin',
+      UNLOCKED: 'asksoren_v3_admin_unlocked',
+      THEME: 'asksoren_v3_reading_theme'
+    };
+
+    let pendingQueue = JSON.parse(localStorage.getItem(STORAGE_KEYS.PENDING) || '[]');
+    let approvedStories = JSON.parse(localStorage.getItem(STORAGE_KEYS.APPROVED) || '[]');
+    let savedPollVotes = JSON.parse(localStorage.getItem(STORAGE_KEYS.VOTES) || '{}');
+    let adminPin = localStorage.getItem(STORAGE_KEYS.PIN) || '1234';
+    let isAdminUnlocked = sessionStorage.getItem(STORAGE_KEYS.UNLOCKED) === 'true';
+
+    let activeCategory = 'All';
+    let activeUpdateFilter = 'all';
+    let visibleFeedLimit = 15;
+    let currentDetailSlug = null;
+    let activeAdminTab = 'pending';
+    let currentRouteOverride = null;
+
+    function applyReadingTheme(mode) {
+      const root = document.documentElement;
+      const moonIcon = document.getElementById('theme-icon-moon');
+      const sunIcon = document.getElementById('theme-icon-sun');
+      if (mode === 'dark') {
+        root.classList.add('dark');
+        if (moonIcon) moonIcon.classList.add('hidden');
+        if (sunIcon) sunIcon.classList.remove('hidden');
+      } else {
+        root.classList.remove('dark');
+        if (moonIcon) moonIcon.classList.remove('hidden');
+        if (sunIcon) sunIcon.classList.add('hidden');
+      }
+    }
+
+    function toggleReadingTheme() {
+      const isCurrentlyDark = document.documentElement.classList.contains('dark');
+      const nextTheme = isCurrentlyDark ? 'light' : 'dark';
+      localStorage.setItem(STORAGE_KEYS.THEME, nextTheme);
+      applyReadingTheme(nextTheme);
+      showToast(nextTheme === 'dark' ? 'Soft Night reading mode on' : 'Warm Paper reading mode on');
+    }
+
+    function getAllLiveStories() {
+      return [...approvedStories, ...BASE_STORIES];
+    }
+
+    function saveModerationState() {
+      localStorage.setItem(STORAGE_KEYS.PENDING, JSON.stringify(pendingQueue));
+      localStorage.setItem(STORAGE_KEYS.APPROVED, JSON.stringify(approvedStories));
+      updatePendingBadges();
+    }
+
+    function updatePendingBadges() {
+      const pendingCount = pendingQueue.length;
+      const approvedCount = approvedStories.length;
+      const totalCount = getAllLiveStories().length;
+
+      const statPending = document.getElementById('stat-pending-count');
+      const statApproved = document.getElementById('stat-approved-count');
+      const statTotal = document.getElementById('stat-total-count');
+      const tabPendingBadge = document.getElementById('tab-pending-badge');
+      const tabApprovedBadge = document.getElementById('tab-approved-badge');
+      const footerBadge = document.getElementById('footer-pending-badge');
+
+      if (statPending) statPending.textContent = pendingCount;
+      if (statApproved) statApproved.textContent = approvedCount;
+      if (statTotal) statTotal.textContent = totalCount;
+      if (tabPendingBadge) tabPendingBadge.textContent = pendingCount;
+      if (tabApprovedBadge) tabApprovedBadge.textContent = approvedCount;
+
+      if (footerBadge) {
+        footerBadge.textContent = pendingCount;
+        if (pendingCount > 0) {
+          footerBadge.classList.remove('hidden');
+        } else {
+          footerBadge.classList.add('hidden');
+        }
+      }
+    }
+
+    // =========================================================================
+    // 3. SAFE URL & IN-MEMORY NAVIGATION ROUTER (WORKS ON VERCEL & PREVIEWS)
+    // =========================================================================
+    function safeUpdateHistoryUrl(queryString) {
+      try {
+        if (!window.location.protocol.startsWith('blob') && !window.location.protocol.startsWith('about')) {
+          const nextUrl = queryString ? `${window.location.pathname}?${queryString}` : window.location.pathname;
+          window.history.pushState({}, '', nextUrl);
+        }
+      } catch (err) {
+        // Fallback silently inside sandboxed preview iframes
+      }
+    }
+
+    function navigateToHome() {
+      currentRouteOverride = { view: 'home', slug: null };
+      currentDetailSlug = null;
+      safeUpdateHistoryUrl('');
+      syncViewWithUrl(true);
+    }
+
+    function navigateToStory(slug) {
+      currentRouteOverride = { view: 'story', slug };
+      currentDetailSlug = slug;
+      safeUpdateHistoryUrl(`story=${encodeURIComponent(slug)}`);
+      syncViewWithUrl(true);
+    }
+
+    function navigateToAdmin() {
+      currentRouteOverride = { view: 'admin', slug: null };
+      currentDetailSlug = null;
+      safeUpdateHistoryUrl('admin=1');
+      syncViewWithUrl(true);
+    }
+
+    function syncViewWithUrl(shouldScrollTop) {
+      const feedView = document.getElementById('main-feed-view');
+      const detailView = document.getElementById('story-detail-view');
+      const adminView = document.getElementById('admin-view');
+      const topAd = document.getElementById('top-ad-wrapper');
+
+      let mode = 'home';
+      let slug = null;
+
+      if (currentRouteOverride) {
+        mode = currentRouteOverride.view;
+        slug = currentRouteOverride.slug;
+      } else {
+        const params = new URLSearchParams(window.location.search);
+        if (params.get('admin') === '1') {
+          mode = 'admin';
+        } else if (params.get('story')) {
+          mode = 'story';
+          slug = params.get('story');
+        }
+      }
+
+      feedView.classList.add('hidden');
+      detailView.classList.add('hidden');
+      adminView.classList.add('hidden');
+
+      if (mode === 'admin') {
+        if (topAd) topAd.classList.add('hidden');
+        adminView.classList.remove('hidden');
+        renderAdminView();
+      } else if (mode === 'story' && slug) {
+        const found = getAllLiveStories().find(s => s.slug === slug) || getAllLiveStories()[0];
+        currentDetailSlug = found.slug;
+        if (topAd) topAd.classList.remove('hidden');
+        detailView.classList.remove('hidden');
+        renderDetailPage(found);
+      } else {
+        if (topAd) topAd.classList.remove('hidden');
+        feedView.classList.remove('hidden');
+        renderMainFeed();
+      }
+
+      if (shouldScrollTop) {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    window.addEventListener('popstate', () => {
+      currentRouteOverride = null;
+      syncViewWithUrl(false);
+    });
+
+    // =========================================================================
+    // 4. VIEW 1: MAIN FRONT PAGE ('/') — FULL UNTRUNCATED STORIES + UPDATE CTA
+    // =========================================================================
+    function renderCategoryPills() {
+      const categories = ['All', 'Divorce & Regret', 'Hidden Phones', 'Work Secrets', 'Family & In-Laws'];
+      document.getElementById('feed-category-pills').innerHTML = categories.map(cat => {
+        const isActive = cat === activeCategory;
+        return `
+          <button onclick="setFeedCategory('${cat}')" class="whitespace-nowrap px-3 py-1.5 rounded-xl text-xs font-semibold transition-colors ${isActive ? 'bg-amber-600 dark:bg-amber-500 text-white dark:text-zinc-950' : 'bg-paper-surface hover:bg-paper-elevated text-paper-muted border border-paper-border'}">
+            ${cat}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function setFeedCategory(cat) {
+      activeCategory = cat;
+      visibleFeedLimit = 15;
+      renderCategoryPills();
+      renderMainFeed();
+    }
+
+    function setUpdateFilter(mode) {
+      activeUpdateFilter = mode;
+      visibleFeedLimit = 15;
+      const btnAll = document.getElementById('filter-update-all');
+      const btnOnly = document.getElementById('filter-update-only');
+      if (btnAll && btnOnly) {
+        if (mode === 'all') {
+          btnAll.className = 'px-2.5 py-1 rounded-lg font-semibold bg-amber-600 dark:bg-amber-500 text-white dark:text-zinc-950 transition-colors';
+          btnOnly.className = 'px-2.5 py-1 rounded-lg font-semibold text-paper-muted hover:text-paper-ink transition-colors';
+        } else {
+          btnOnly.className = 'px-2.5 py-1 rounded-lg font-semibold bg-amber-600 dark:bg-amber-500 text-white dark:text-zinc-950 transition-colors';
+          btnAll.className = 'px-2.5 py-1 rounded-lg font-semibold text-paper-muted hover:text-paper-ink transition-colors';
+        }
+      }
+      renderMainFeed();
+    }
+
+    function loadMoreFeedStories() {
+      visibleFeedLimit += 15;
+      renderMainFeed();
+    }
+
+    function renderMainFeed() {
+      renderCategoryPills();
+      const allStories = getAllLiveStories();
+      const byCategory = activeCategory === 'All'
+        ? allStories
+        : allStories.filter(s => s.category === activeCategory);
+
+      const filtered = activeUpdateFilter === 'with-update'
+        ? byCategory.filter(s => s.hasUpdate !== false && Array.isArray(s.aftermathParagraphs) && s.aftermathParagraphs.length > 0)
+        : byCategory;
+
+      const shownStories = filtered.slice(0, visibleFeedLimit);
+      const countEl = document.getElementById('feed-showing-count');
+      if (countEl) {
+        countEl.textContent = `Showing ${shownStories.length} of ${filtered.length}`;
+      }
+
+      const loadMoreWrap = document.getElementById('feed-load-more-wrap');
+      if (loadMoreWrap) {
+        if (shownStories.length < filtered.length) {
+          loadMoreWrap.classList.remove('hidden');
+          loadMoreWrap.querySelector('button').textContent = `Load More Stories (${filtered.length - shownStories.length} remaining)`;
+        } else {
+          loadMoreWrap.classList.add('hidden');
+        }
+      }
+
+      let html = '';
+      shownStories.forEach((story, idx) => {
+        const hasUpdate = story.hasUpdate !== false && Array.isArray(story.aftermathParagraphs) && story.aftermathParagraphs.length > 0;
+        const fullParagraphs = story.originalStory
+          .split('\n')
+          .filter(line => line.trim().length > 0)
+          .map(line => `<p>${escapeHtml(line)}</p>`)
+          .join('');
+
+        const ctaButtonHtml = hasUpdate
+          ? `<button onclick="navigateToStory('${story.slug}')" class="w-full py-3.5 px-4 rounded-xl bg-amber-600 hover:bg-amber-700 dark:bg-amber-500 dark:hover:bg-amber-400 text-white dark:text-zinc-950 font-bold text-xs sm:text-sm shadow-sm transition-all flex items-center justify-center gap-1.5">
+              <span>Read What Happened 2 Weeks Later →</span>
+            </button>`
+          : `<button onclick="navigateToStory('${story.slug}')" class="w-full py-3 px-4 rounded-xl bg-paper-elevated hover:bg-paper-border border border-paper-border text-paper-ink font-semibold text-xs sm:text-sm transition-all flex items-center justify-center gap-1.5">
+              <span>Vote &amp; Check for Update →</span>
+            </button>`;
+
+        html += `
+          <article class="rounded-2xl bg-paper-surface border border-paper-border p-4 sm:p-5 shadow-sm hover:border-amber-600/45 dark:hover:border-amber-500/40 transition-colors">
+            <div class="flex items-center justify-between gap-2 text-[11px] text-paper-muted mb-2.5">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="px-2 py-0.5 rounded-md bg-amber-600/10 dark:bg-amber-500/10 text-amber-800 dark:text-amber-400 border border-amber-600/25 dark:border-amber-500/25 font-semibold">
+                  ${escapeHtml(story.category)}
+                </span>
+                ${hasUpdate ? `<span class="px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/25 font-semibold">2-Week Update</span>` : ''}
+              </div>
+              <span>${escapeHtml(story.reads)}</span>
+            </div>
+
+            <h2 onclick="navigateToStory('${story.slug}')" class="cursor-pointer font-serif text-lg sm:text-xl font-bold text-paper-ink leading-snug mb-3 hover:text-amber-700 dark:hover:text-amber-400 transition-colors">
+              ${escapeHtml(story.feedTitle)}
+            </h2>
+
+            <div class="space-y-2.5 text-[15px] text-paper-ink/95 leading-[1.75] mb-5">
+              ${fullParagraphs}
+            </div>
+
+            ${ctaButtonHtml}
+          </article>
+        `;
+
+        // Subtle Native Ad Breather once every 3 full stories
+        if ((idx + 1) % 3 === 0) {
+          html += `
+            <div class="rounded-2xl bg-paper-surface/90 border border-paper-border/90 p-3.5 flex flex-col items-center justify-center">
+              <span class="text-[9px] uppercase tracking-widest text-paper-muted/75 mb-1.5">Sponsored</span>
+              <!-- PASTE FEED IN-ARTICLE NATIVE AD CODE HERE (AdSense In-Feed or Monetag Native) -->
+              <div class="w-full py-3.5 px-3 rounded-xl bg-paper-elevated/80 border border-dashed border-paper-border text-center">
+                <span class="block text-xs font-semibold text-paper-ink/80">In-Feed Ad Space</span>
+                <span class="block text-[11px] text-paper-muted mt-0.5">Shown once every 3 stories</span>
+              </div>
+            </div>
+          `;
+        }
+      });
+
+      document.getElementById('main-feed-list').innerHTML = html;
+    }
+
+    // =========================================================================
+    // 5. VIEW 2: CLICK-IN UPDATE PAGE ('?story=<slug>')
+    // =========================================================================
+    function renderDetailPage(story) {
+      const hasUpdate = story.hasUpdate !== false && Array.isArray(story.aftermathParagraphs) && story.aftermathParagraphs.length > 0;
+      document.getElementById('detail-category').textContent = story.category;
+      document.getElementById('detail-reads').textContent = story.reads;
+      document.getElementById('detail-read-time').textContent = story.readTime;
+      document.getElementById('detail-original-story').textContent = story.originalStory;
+      document.getElementById('detail-title').textContent = story.aftermathTitle;
+      document.getElementById('detail-contributor').textContent = story.contributor;
+
+      const updateBadge = document.getElementById('detail-update-badge');
+      if (updateBadge) {
+        if (hasUpdate) {
+          updateBadge.textContent = '2-Week Update Posted';
+          updateBadge.className = 'inline-block px-2.5 py-0.5 rounded-md bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30 text-[10px] font-bold uppercase tracking-wider mb-2';
+        } else {
+          updateBadge.textContent = 'Waiting for 2-Week Update';
+          updateBadge.className = 'inline-block px-2.5 py-0.5 rounded-md bg-amber-600/15 dark:bg-amber-500/15 text-amber-800 dark:text-amber-300 border border-amber-600/30 text-[10px] font-bold uppercase tracking-wider mb-2';
+        }
+      }
+
+      if (hasUpdate) {
+        document.getElementById('detail-aftermath-body').innerHTML = story.aftermathParagraphs
+          .map(p => `<p>${escapeHtml(p)}</p>`)
+          .join('');
+      } else {
+        document.getElementById('detail-aftermath-body').innerHTML = `
+          <div class="rounded-2xl bg-paper-elevated/75 border border-paper-border p-4 text-[14px] text-paper-muted leading-relaxed">
+            <p class="font-semibold text-paper-ink mb-1">No 2-week follow-up letter has been sent in for this story yet.</p>
+            <p>Cast your vote below on what they should do next, or browse the stories below that already have full 2-week updates.</p>
+          </div>
+        `;
+      }
+
+      renderDetailPoll(story);
+
+      // 3 "More Stories to Read" Links (prioritize stories that already have 2-week updates)
+      const withUpdates = getAllLiveStories().filter(s => s.slug !== story.slug && s.hasUpdate !== false && s.aftermathParagraphs && s.aftermathParagraphs.length > 0);
+      const otherStories = withUpdates.slice(0, 3);
+      document.getElementById('next-stories-list').innerHTML = otherStories.map(next => `
+        <article onclick="navigateToStory('${next.slug}')" class="cursor-pointer rounded-2xl bg-paper-surface hover:bg-paper-elevated/80 border border-paper-border p-4 transition-colors shadow-sm">
+          <div class="flex items-center justify-between text-[11px] text-paper-muted mb-1">
+            <span class="font-semibold text-amber-800 dark:text-amber-400">${escapeHtml(next.category)}</span>
+            <span>${escapeHtml(next.reads)}</span>
+          </div>
+          <h3 class="font-serif text-base font-bold text-paper-ink leading-snug mb-1.5">
+            ${escapeHtml(next.aftermathTitle)}
+          </h3>
+          <span class="text-[11px] font-semibold text-amber-700 dark:text-amber-400">Read 2-week update →</span>
+        </article>
+      `).join('');
+    }
+
+    function renderDetailPoll(story) {
+      const chosenIdx = savedPollVotes[story.slug];
+      const hasVoted = chosenIdx !== undefined;
+      const counts = story.pollOptions.map((opt, idx) => opt.votes + (chosenIdx === idx ? 1 : 0));
+      const total = counts.reduce((sum, n) => sum + n, 0);
+
+      document.getElementById('detail-poll-question').textContent = story.pollQuestion;
+      document.getElementById('detail-poll-count').textContent = `${total.toLocaleString()} votes`;
+
+      document.getElementById('detail-poll-options').innerHTML = story.pollOptions.map((opt, idx) => {
+        const pct = total > 0 ? Math.round((counts[idx] / total) * 100) : 0;
+        const isSelected = chosenIdx === idx;
+        return `
+          <button onclick="castPollVote('${story.slug}', ${idx})" class="w-full text-left relative overflow-hidden rounded-xl border ${isSelected ? 'border-amber-600 dark:border-amber-400 bg-amber-600/10 dark:bg-amber-500/10' : 'border-paper-border bg-paper-bg hover:border-amber-600/50 dark:hover:border-amber-500/50'} px-3.5 py-3 transition-all">
+            ${hasVoted ? `<div class="absolute inset-y-0 left-0 ${isSelected ? 'bg-amber-600/15 dark:bg-amber-500/20' : 'bg-paper-elevated'} transition-all duration-500" style="width: ${pct}%"></div>` : ''}
+            <div class="relative z-10 flex items-center justify-between gap-2 text-[13px] font-medium">
+              <span class="${isSelected ? 'text-amber-900 dark:text-amber-300 font-semibold' : 'text-paper-ink'}">${escapeHtml(opt.label)} ${isSelected ? '✓' : ''}</span>
+              ${hasVoted ? `<span class="font-bold text-amber-800 dark:text-amber-400">${pct}%</span>` : `<span class="text-[11px] text-paper-muted">Vote</span>`}
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function castPollVote(slug, optionIdx) {
+      savedPollVotes[slug] = optionIdx;
+      localStorage.setItem(STORAGE_KEYS.VOTES, JSON.stringify(savedPollVotes));
+      const story = getAllLiveStories().find(s => s.slug === slug);
+      if (story) renderDetailPoll(story);
+      showToast('Vote recorded!');
+    }
+
+    function buildStoryUrl(slug) {
+      if (window.location.origin && window.location.origin !== 'null' && !window.location.protocol.startsWith('blob') && !window.location.protocol.startsWith('about')) {
+        return `${window.location.origin}${window.location.pathname}?story=${slug}`;
+      }
+      return `https://asksoren.vercel.app/?story=${slug}`;
+    }
+
+    function copyDeepLinkForFB(specificSlug) {
+      const slug = specificSlug || currentDetailSlug || getAllLiveStories()[0].slug;
+      const storyUrl = buildStoryUrl(slug);
+      const commentSnippet = `Update from the sender 2 weeks later — read what happened next here 👇 ${storyUrl}`;
+      copyToClipboard(commentSnippet);
+      showToast('FB pinned comment + deep link copied!');
+    }
+
+    // =========================================================================
+    // 6. PUBLIC STORY + AFTERMATH SUBMISSION MODAL/DRAWER
+    // =========================================================================
+    function openSubmitDrawer() {
+      resetPublicSubmitForm();
+      document.getElementById('submit-drawer-modal').classList.remove('hidden');
+    }
+
+    function closeSubmitDrawer() {
+      document.getElementById('submit-drawer-modal').classList.add('hidden');
+    }
+
+    function resetPublicSubmitForm() {
+      document.getElementById('public-submit-form').reset();
+      document.getElementById('public-submit-form').classList.remove('hidden');
+      document.getElementById('public-submit-success').classList.add('hidden');
+    }
+
+    function handlePublicStorySubmit(event) {
+      event.preventDefault();
+      const category = document.getElementById('sub-category').value;
+      const headline = document.getElementById('sub-headline').value.trim();
+      const original = document.getElementById('sub-original').value.trim();
+      const aftermath = document.getElementById('sub-aftermath').value.trim();
+      const question = document.getElementById('sub-question').value.trim();
+
+      if (!headline || !original) return;
+
+      const submission = {
+        id: 'sub_' + Date.now(),
+        submittedAt: new Date().toLocaleString(),
+        category,
+        headline,
+        originalStory: original,
+        aftermathText: aftermath || 'Two weeks later, I took time to step back, weigh everyone’s perspective, and make a clear decision about my boundaries going forward.',
+        closingQuestion: question || 'How would you have handled this exact situation?'
+      };
+
+      pendingQueue.unshift(submission);
+      saveModerationState();
+
+      document.getElementById('public-submit-form').classList.add('hidden');
+      document.getElementById('public-submit-success').classList.remove('hidden');
+      showToast('Submitted for Soren’s editorial review!');
+    }
+
+    // =========================================================================
+    // 7. PIN-PROTECTED ADMIN MODERATION DASHBOARD ('?admin=1')
+    // =========================================================================
+    function handleAdminPinUnlock(event) {
+      event.preventDefault();
+      const entered = document.getElementById('admin-pin-input').value.trim();
+      const errorEl = document.getElementById('admin-pin-error');
+
+      if (entered === adminPin) {
+        isAdminUnlocked = true;
+        sessionStorage.setItem(STORAGE_KEYS.UNLOCKED, 'true');
+        errorEl.classList.add('hidden');
+        document.getElementById('admin-pin-input').value = '';
+        renderAdminView();
+        showToast('Admin moderation unlocked');
+      } else {
+        errorEl.classList.remove('hidden');
+      }
+    }
+
+    function lockAdminSession() {
+      isAdminUnlocked = false;
+      sessionStorage.removeItem(STORAGE_KEYS.UNLOCKED);
+      renderAdminView();
+      showToast('Admin locked');
+    }
+
+    function handleChangeAdminPin(event) {
+      event.preventDefault();
+      const newPin = document.getElementById('new-admin-pin-input').value.trim();
+      if (newPin.length < 4) return;
+      adminPin = newPin;
+      localStorage.setItem(STORAGE_KEYS.PIN, newPin);
+      document.getElementById('new-admin-pin-input').value = '';
+      showToast('Admin PIN updated!');
+    }
+
+    function renderAdminView() {
+      const gate = document.getElementById('admin-pin-gate');
+      const dash = document.getElementById('admin-dashboard');
+      const lockBtn = document.getElementById('admin-lock-btn');
+
+      if (!isAdminUnlocked) {
+        gate.classList.remove('hidden');
+        dash.classList.add('hidden');
+        lockBtn.classList.add('hidden');
+        return;
+      }
+
+      gate.classList.add('hidden');
+      dash.classList.remove('hidden');
+      lockBtn.classList.remove('hidden');
+      updatePendingBadges();
+      switchAdminTab(activeAdminTab);
+    }
+
+    function switchAdminTab(tab) {
+      activeAdminTab = tab;
+      const tabs = ['pending', 'approved', 'export'];
+      tabs.forEach(t => {
+        const panel = document.getElementById(`admin-tab-${t}`);
+        const btn = document.getElementById(`tab-btn-${t}`);
+        if (t === tab) {
+          panel.classList.remove('hidden');
+          btn.className = 'px-3.5 py-2 rounded-xl text-xs font-bold bg-amber-600 dark:bg-amber-500 text-white dark:text-zinc-950 transition-colors whitespace-nowrap';
+        } else {
+          panel.classList.add('hidden');
+          btn.className = 'px-3.5 py-2 rounded-xl text-xs font-semibold bg-paper-surface text-paper-muted border border-paper-border transition-colors whitespace-nowrap';
+        }
+      });
+
+      if (tab === 'pending') renderPendingQueueAdmin();
+      if (tab === 'approved') renderApprovedStoriesAdmin();
+      if (tab === 'export') renderExportCodeBox();
+    }
+
+    function seedDemoPendingSubmission() {
+      const demo = {
+        id: 'sub_' + Date.now(),
+        submittedAt: new Date().toLocaleString(),
+        category: 'Hidden Phones',
+        headline: 'I checked our porch camera to see if a package arrived—and saw my fiancé letting his ex inside',
+        originalStory: 'I work twelve-hour hospital shifts and rarely check our front porch camera unless a delivery is late.\nYesterday afternoon, I opened the app to check on a package and saw my fiancé opening the front door for his ex-girlfriend.\nThey stayed inside for two hours while he texted me saying he was "taking a nap before dinner."\nWhen I got home, the living room smelled like her perfume and two wine glasses were drying on the rack.\nHow do I ask him about this without him claiming it was just an innocent visit?',
+        aftermathText: 'Two weeks later: I saved the porch camera video clip before saying a word. When I asked him casually how his afternoon nap went, he looked me in the eye and said he slept straight through until 6 PM. I turned my phone around and played the 2:14 PM doorway clip. He packed a bag that night and moved into his brother’s apartment.',
+        closingQuestion: 'Was I right to stay quiet first so he could show his own dishonesty?'
+      };
+      pendingQueue.unshift(demo);
+      saveModerationState();
+      renderPendingQueueAdmin();
+      showToast('Test story added to waiting queue!');
+    }
+
+    function renderPendingQueueAdmin() {
+      const container = document.getElementById('admin-tab-pending');
+      if (pendingQueue.length === 0) {
+        container.innerHTML = `
+          <div class="rounded-2xl bg-paper-surface border border-paper-border p-6 text-center space-y-2.5">
+            <p class="font-serif text-base font-bold text-paper-ink">No Stories Waiting Right Now</p>
+            <p class="text-xs text-paper-muted max-w-xs mx-auto leading-relaxed">
+              When readers send a story through "+ Share Story", it will show up here for you to approve.
+            </p>
+            <button onclick="seedDemoPendingSubmission()" class="mt-2 px-3.5 py-2 rounded-xl bg-paper-elevated border border-amber-600/35 dark:border-amber-500/35 text-xs font-semibold text-amber-800 dark:text-amber-400">
+              + Add Test Story
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = pendingQueue.map(item => `
+        <div class="rounded-2xl bg-paper-surface border border-paper-border p-4 space-y-3 shadow-sm">
+          <div class="flex items-center justify-between text-[11px] text-paper-muted pb-2 border-b border-paper-border">
+            <span class="px-2 py-0.5 rounded bg-amber-600/15 dark:bg-amber-500/15 text-amber-800 dark:text-amber-400 font-bold uppercase text-[10px]">Waiting Approval</span>
+            <span>${escapeHtml(item.submittedAt)}</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <div>
+              <label class="block text-[10px] font-bold uppercase text-paper-muted mb-1">Topic</label>
+              <select id="edit-cat-${item.id}" class="w-full rounded-xl bg-paper-bg border border-paper-border px-2.5 py-2 text-xs text-paper-ink">
+                <option value="Divorce & Regret" ${item.category === 'Divorce & Regret' ? 'selected' : ''}>Divorce &amp; Regret</option>
+                <option value="Hidden Phones" ${item.category === 'Hidden Phones' ? 'selected' : ''}>Hidden Phones</option>
+                <option value="Work Secrets" ${item.category === 'Work Secrets' ? 'selected' : ''}>Work Secrets</option>
+                <option value="Family & In-Laws" ${item.category === 'Family & In-Laws' ? 'selected' : ''}>Family &amp; In-Laws</option>
+              </select>
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-[10px] font-bold uppercase text-paper-muted mb-1">Title</label>
+              <input id="edit-title-${item.id}" type="text" value="${escapeAttr(item.headline)}" class="w-full rounded-xl bg-paper-bg border border-paper-border px-3 py-2 text-xs text-paper-ink" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-[10px] font-bold uppercase text-paper-muted mb-1">First Story (Main Page)</label>
+            <textarea id="edit-orig-${item.id}" rows="4" class="w-full rounded-xl bg-paper-bg border border-paper-border p-2.5 text-xs text-paper-ink leading-relaxed">${escapeHtml(item.originalStory)}</textarea>
+          </div>
+
+          <div>
+            <label class="block text-[10px] font-bold uppercase text-amber-800 dark:text-amber-400 mb-1">2-Week Update (Click-In Page)</label>
+            <textarea id="edit-after-${item.id}" rows="4" class="w-full rounded-xl bg-paper-bg border border-paper-border p-2.5 text-xs text-paper-ink leading-relaxed">${escapeHtml(item.aftermathText)}</textarea>
+          </div>
+
+          <div class="flex items-center gap-2 pt-1">
+            <button onclick="approvePendingStory('${item.id}')" class="flex-1 py-3 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 dark:bg-emerald-500 dark:hover:bg-emerald-400 text-white dark:text-zinc-950 font-bold text-xs transition-colors">
+              Approve &amp; Publish
+            </button>
+            <button onclick="rejectPendingStory('${item.id}')" class="py-3 px-3.5 rounded-xl bg-red-500/10 hover:bg-red-500/20 border border-red-500/30 text-red-600 dark:text-red-400 font-semibold text-xs transition-colors">
+              Delete
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function slugify(text) {
+      return text
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-+|-+$/g, '')
+        .slice(0, 48) + '-' + Math.floor(100 + Math.random() * 900);
+    }
+
+    function approvePendingStory(id) {
+      const idx = pendingQueue.findIndex(item => item.id === id);
+      if (idx === -1) return;
+      const item = pendingQueue[idx];
+
+      const category = document.getElementById(`edit-cat-${id}`).value;
+      const headline = document.getElementById(`edit-title-${id}`).value.trim() || item.headline;
+      const originalStory = document.getElementById(`edit-orig-${id}`).value.trim() || item.originalStory;
+      const aftermathRaw = document.getElementById(`edit-after-${id}`).value.trim() || item.aftermathText;
+
+      const aftermathParagraphs = aftermathRaw
+        .split(/\n+/)
+        .map(p => p.trim())
+        .filter(Boolean);
+
+      const newLiveStory = {
+        slug: slugify(headline),
+        category,
+        reads: '1.2k reads',
+        readTime: '3 min read',
+        hasUpdate: true,
+        contributor: 'Reader Submission • Approved',
+        feedTitle: headline,
+        originalStory,
+        aftermathTitle: `Two Weeks Later: ${headline}`,
+        aftermathParagraphs: aftermathParagraphs.length ? aftermathParagraphs : [aftermathRaw],
+        pollQuestion: item.closingQuestion || 'How did the sender handle this situation?',
+        pollOptions: [
+          { label: 'Handled it calmly and made the right call', votes: 142 },
+          { label: 'Should have handled the confrontation differently', votes: 38 },
+          { label: 'Give it more time before deciding', votes: 21 }
+        ]
+      };
+
+      approvedStories.unshift(newLiveStory);
+      pendingQueue.splice(idx, 1);
+      saveModerationState();
+
+      renderPendingQueueAdmin();
+      showToast('Published live! Deep link & FB Reel hook ready.');
+    }
+
+    function rejectPendingStory(id) {
+      pendingQueue = pendingQueue.filter(item => item.id !== id);
+      saveModerationState();
+      renderPendingQueueAdmin();
+      showToast('Submission removed');
+    }
+
+    function renderApprovedStoriesAdmin() {
+      const container = document.getElementById('admin-tab-approved');
+      if (approvedStories.length === 0) {
+        container.innerHTML = `
+          <div class="rounded-2xl bg-paper-surface border border-paper-border p-6 text-center">
+            <p class="font-serif text-base font-bold text-paper-ink mb-1">No Community Stories Approved Yet</p>
+            <p class="text-xs text-paper-muted">Approved submissions appear here with one-tap deep links and 60-word Facebook Reel scripts.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = approvedStories.map(story => `
+        <div class="rounded-2xl bg-paper-surface border border-paper-border p-4 space-y-2.5">
+          <div class="flex items-center justify-between text-[11px] text-paper-muted">
+            <span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-400 font-bold">LIVE ON FEED</span>
+            <span>${escapeHtml(story.category)}</span>
+          </div>
+          <h3 class="font-serif text-base font-bold text-paper-ink leading-snug">${escapeHtml(story.feedTitle)}</h3>
+          <p class="text-[11px] font-mono text-amber-400 break-all">${escapeHtml(buildStoryUrl(story.slug))}</p>
+          <div class="grid grid-cols-2 gap-2 pt-1">
+            <button onclick="copySixtyWordReelHook('${story.slug}')" class="py-2.5 px-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold text-xs transition-colors">
+              Copy FB Reel Hook (60w)
+            </button>
+            <button onclick="copyDeepLinkForFB('${story.slug}')" class="py-2.5 px-3 rounded-xl bg-paper-elevated hover:bg-paper-border border border-paper-border text-xs font-semibold text-paper-ink transition-colors">
+              Copy FB Comment Link
+            </button>
+          </div>
+          <div class="flex items-center justify-between pt-1 text-[11px]">
+            <button onclick="navigateToStory('${story.slug}')" class="font-semibold text-amber-400 hover:underline">Open Live Aftermath Page →</button>
+            <button onclick="deleteApprovedStory('${story.slug}')" class="text-red-400 hover:underline">Unpublish</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function copySixtyWordReelHook(slug) {
+      const story = getAllLiveStories().find(s => s.slug === slug);
+      if (!story) return;
+      const words = story.originalStory.replace(/\s+/g, ' ').trim().split(' ').slice(0, 52).join(' ');
+      const script = `${words}...\n\nIf you were in this exact situation, what would you do?`;
+      copyToClipboard(script);
+      showToast('60-word FB Reel hook copied!');
+    }
+
+    function deleteApprovedStory(slug) {
+      approvedStories = approvedStories.filter(s => s.slug !== slug);
+      saveModerationState();
+      renderApprovedStoriesAdmin();
+      showToast('Story unpublished from feed');
+    }
+
+    function renderExportCodeBox() {
+      const box = document.getElementById('export-code-box');
+      if (approvedStories.length === 0) {
+        box.value = '// Approve at least 1 reader submission first to generate permanent BASE_STORIES JS code.';
+        return;
+      }
+      box.value = approvedStories.map(s => JSON.stringify(s, null, 2) + ',').join('\n');
+    }
+
+    function copyPermanentExportCode() {
+      const val = document.getElementById('export-code-box').value;
+      copyToClipboard(val);
+      showToast('JS story object copied for index.html!');
+    }
+
+    function downloadBackupJson() {
+      const payload = {
+        exportedAt: new Date().toISOString(),
+        pendingQueue,
+        approvedStories
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `asksoren-stories-backup-${Date.now()}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('JSON backup downloaded!');
+    }
+
+    function importBackupJson() {
+      const raw = document.getElementById('import-json-input').value.trim();
+      if (!raw) return;
+      try {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed.pendingQueue)) {
+          pendingQueue = [...parsed.pendingQueue, ...pendingQueue];
+        }
+        if (Array.isArray(parsed.approvedStories)) {
+          approvedStories = [...parsed.approvedStories, ...approvedStories];
+        }
+        saveModerationState();
+        document.getElementById('import-json-input').value = '';
+        showToast('Backup imported successfully!');
+        switchAdminTab('pending');
+      } catch (err) {
+        showToast('Invalid JSON format');
+      }
+    }
+
+    // =========================================================================
+    // 8. UTILITIES & POLICY MODALS
+    // =========================================================================
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function escapeAttr(str) {
+      return escapeHtml(str).replace(/'/g, '&#39;');
+    }
+
+    function copyToClipboard(text) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+      } catch (err) {
+        console.error('Copy failed', err);
+      }
+      document.body.removeChild(textarea);
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast-msg');
+      toast.textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 2400);
+    }
+
+    function openPolicyModal(type) {
+      const title = document.getElementById('policy-title');
+      const body = document.getElementById('policy-body');
+      if (type === 'privacy') {
+        title.textContent = 'Privacy';
+        body.innerHTML = `<p><strong>Ask Soren</strong> does not ask for your name, email, or login to read stories or send your own story and update.</p>
+                          <p>Your browser only saves your poll votes and theme choice. Ad partners (such as Google AdSense or Monetag) may use standard cookies to show non-intrusive ads.</p>`;
+      } else {
+        title.textContent = 'About Ask Soren';
+        body.innerHTML = `<p>Every story and two-week update is checked before posting. Personal details are changed so readers can share their experiences safely.</p>`;
+      }
+      document.getElementById('policy-modal').classList.remove('hidden');
+    }
+
+    function closePolicyModal() {
+      document.getElementById('policy-modal').classList.add('hidden');
+    }
+
+    // Initialize Application
+    window.addEventListener('DOMContentLoaded', () => {
+      const savedTheme = localStorage.getItem(STORAGE_KEYS.THEME) || 'light';
+      applyReadingTheme(savedTheme);
+      updatePendingBadges();
+      syncViewWithUrl(false);
+    });
+  </script>
+</body>
+</html>
