@@ -117,7 +117,7 @@
 
     <!-- ===================================================================
          VIEW 1: MAIN FRONT PAGE VIEW ('/')
-         Shows all 10+ complete stories untruncated + button for What Happened Next
+         Shows all 100 complete stories untruncated + button for What Happened Next
          =================================================================== -->
     <main id="main-feed-view" class="px-4 py-4 flex-1">
       <!-- Friendly Intro & Submission Prompt -->
@@ -336,7 +336,7 @@
               <span class="text-[10px] text-paper-muted uppercase tracking-wider">Approved</span>
             </div>
             <div class="rounded-xl bg-paper-bg border border-paper-border p-2.5">
-              <span id="stat-total-count" class="block text-lg font-bold text-paper-ink">10</span>
+              <span id="stat-total-count" class="block text-lg font-bold text-paper-ink">100</span>
               <span class="text-[10px] text-paper-muted uppercase tracking-wider">Total Live</span>
             </div>
           </div>
@@ -1449,7 +1449,7 @@
       const nextTheme = isCurrentlyDark ? 'light' : 'dark';
       localStorage.setItem(STORAGE_KEYS.THEME, nextTheme);
       applyReadingTheme(nextTheme);
-      showToast(nextTheme === 'dark' ? 'Soft Night reading mode on' : 'Warm Paper reading mode on');
+      showToast(nextTheme === 'dark' ? 'Soft Night reading mode on' : 'Day reading mode on');
     }
 
     function getAllLiveStories() {
@@ -1852,7 +1852,7 @@
 
       document.getElementById('public-submit-form').classList.add('hidden');
       document.getElementById('public-submit-success').classList.remove('hidden');
-      showToast('Submitted for Soren’s editorial review!');
+      showToast('Submitted for review!');
     }
 
     // =========================================================================
@@ -2081,13 +2081,13 @@
       container.innerHTML = approvedStories.map(story => `
         <div class="rounded-2xl bg-paper-surface border border-paper-border p-4 space-y-2.5">
           <div class="flex items-center justify-between text-[11px] text-paper-muted">
-            <span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-400 font-bold">LIVE ON FEED</span>
+            <span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 font-bold">LIVE ON FEED</span>
             <span>${escapeHtml(story.category)}</span>
           </div>
           <h3 class="font-serif text-base font-bold text-paper-ink leading-snug">${escapeHtml(story.feedTitle)}</h3>
-          <p class="text-[11px] font-mono text-amber-400 break-all">${escapeHtml(buildStoryUrl(story.slug))}</p>
+          <p class="text-[11px] font-mono text-amber-700 dark:text-amber-400 break-all">${escapeHtml(buildStoryUrl(story.slug))}</p>
           <div class="grid grid-cols-2 gap-2 pt-1">
-            <button onclick="copySixtyWordReelHook('${story.slug}')" class="py-2.5 px-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold text-xs transition-colors">
+            <button onclick="copySixtyWordReelHook('${story.slug}')" class="py-2.5 px-3 rounded-xl bg-amber-600 hover:bg-amber-700 dark:bg-amber-500 dark:hover:bg-amber-400 text-white dark:text-zinc-950 font-bold text-xs transition-colors">
               Copy FB Reel Hook (60w)
             </button>
             <button onclick="copyDeepLinkForFB('${story.slug}')" class="py-2.5 px-3 rounded-xl bg-paper-elevated hover:bg-paper-border border border-paper-border text-xs font-semibold text-paper-ink transition-colors">
@@ -2095,8 +2095,8 @@
             </button>
           </div>
           <div class="flex items-center justify-between pt-1 text-[11px]">
-            <button onclick="navigateToStory('${story.slug}')" class="font-semibold text-amber-400 hover:underline">Open Live Aftermath Page →</button>
-            <button onclick="deleteApprovedStory('${story.slug}')" class="text-red-400 hover:underline">Unpublish</button>
+            <button onclick="navigateToStory('${story.slug}')" class="font-semibold text-amber-700 dark:text-amber-400 hover:underline">Open Live Aftermath Page →</button>
+            <button onclick="deleteApprovedStory('${story.slug}')" class="text-red-600 dark:text-red-400 hover:underline">Unpublish</button>
           </div>
         </div>
       `).join('');
