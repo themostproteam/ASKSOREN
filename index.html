@@ -60,7 +60,10 @@
     }
   </style>
 
-  <!-- Vercel Analytics -->
+  <!-- Vercel Web Analytics (Static HTML + SPA Route Tracking) -->
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
   <script defer src="/_vercel/insights/script.js"></script>
 
   <!-- =====================================================================
@@ -1493,15 +1496,26 @@
     // =========================================================================
     // 3. SAFE URL & IN-MEMORY NAVIGATION ROUTER (WORKS ON VERCEL & PREVIEWS)
     // =========================================================================
+    function trackVercelPageview(pathWithQuery) {
+      try {
+        if (typeof window.va === 'function') {
+          window.va('pageview', { path: pathWithQuery });
+        }
+      } catch (err) {
+        // Ignore if analytics script not yet loaded
+      }
+    }
+
     function safeUpdateHistoryUrl(queryString) {
+      const nextUrl = queryString ? `${window.location.pathname}?${queryString}` : window.location.pathname;
       try {
         if (!window.location.protocol.startsWith('blob') && !window.location.protocol.startsWith('about')) {
-          const nextUrl = queryString ? `${window.location.pathname}?${queryString}` : window.location.pathname;
           window.history.pushState({}, '', nextUrl);
         }
       } catch (err) {
         // Fallback silently inside sandboxed preview iframes
       }
+      trackVercelPageview(nextUrl);
     }
 
     function navigateToHome() {
