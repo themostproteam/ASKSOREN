@@ -67,11 +67,8 @@
   </script>
   <script defer src="/_vercel/insights/script.js"></script>
 
-  <!-- =====================================================================
-       GOOGLE ADSENSE HEAD SCRIPT SLOT
-       Once AdSense gives you the script tag, paste it right below:
-       <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5912213505656938" crossorigin="anonymous"></script>
-       ===================================================================== -->
+  <!-- Google AdSense Library -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5912213505656938" crossorigin="anonymous"></script>
 </head>
 <body class="bg-paper-bg text-paper-ink font-sans antialiased selection:bg-amber-500/25 selection:text-amber-900 dark:selection:text-amber-200 transition-colors duration-200">
 
@@ -124,9 +121,20 @@
       </div>
 
       <!-- Category Filter Pills -->
-      <div id="feed-category-pills" class="flex items-center gap-1.5 overflow-x-auto pb-2.5">
-        <!-- Populated dynamically -->
-      </div>
+      <!-- =================================================================
+           GOOGLE ADSENSE SLOT #1: TOP FEED DISPLAY BANNER
+           ================================================================= -->
+      <aside aria-label="Advertisement" class="my-3 rounded-2xl bg-paper-surface/70 border border-paper-border p-3 text-center shadow-sm">
+        <span class="block text-[10px] font-semibold uppercase tracking-widest text-paper-muted/70 mb-1.5">Advertisement</span>
+        <div id="adsense-slot-top">
+          <ins class="adsbygoogle"
+               style="display:block"
+               data-ad-format="fluid"
+               data-ad-layout-key="-fb+5w+4e-db+86"
+               data-ad-client="ca-pub-5912213505656938"
+               data-ad-slot="4190937424"></ins>
+        </div>
+      </aside>
 
       <!-- Update Availability Filter & Story Counter -->
       <div class="flex items-center justify-between gap-2 pb-3.5 text-xs">
@@ -212,6 +220,17 @@
           <!-- Populated dynamically -->
         </div>
 
+        <!-- Google AdSense In-Article Ad Unit (Slot 4190937424) -->
+        <div id="detail-adsense-wrap" class="my-6 pt-4 border-t border-paper-border/60">
+          <span class="block text-[10px] font-semibold uppercase tracking-wider text-paper-muted/70 mb-1.5 text-center">Advertisement</span>
+          <ins class="adsbygoogle"
+               style="display:block"
+               data-ad-format="fluid"
+               data-ad-layout-key="-fb+5w+4e-db+86"
+               data-ad-client="ca-pub-5912213505656938"
+               data-ad-slot="4190937424"></ins>
+        </div>
+
         <!-- INTERACTIVE LIVE READER VOTE -->
         <section class="pt-6 mt-6 border-t border-paper-border">
           <div class="flex items-center justify-between mb-1.5">
@@ -253,6 +272,17 @@
           <!-- Populated dynamically with 3 curated stories -->
         </div>
       </section>
+
+      <!-- Google AdSense Bottom Aftermath Slot -->
+      <aside id="detail-bottom-adsense-wrap" aria-label="Advertisement" class="mt-5 rounded-2xl bg-paper-surface/70 border border-paper-border p-3 shadow-sm">
+        <span class="block text-[10px] font-semibold uppercase tracking-wider text-paper-muted/70 mb-1.5 text-center">Advertisement</span>
+        <ins class="adsbygoogle"
+             style="display:block"
+             data-ad-format="fluid"
+             data-ad-layout-key="-fb+5w+4e-db+86"
+             data-ad-client="ca-pub-5912213505656938"
+             data-ad-slot="4190937424"></ins>
+      </aside>
     </main>
 
     <!-- ===================================================================
@@ -1632,7 +1662,7 @@
       }
 
       let html = '';
-      shownStories.forEach((story) => {
+      shownStories.forEach((story, idx) => {
         const hasUpdate = story.hasUpdate !== false && Array.isArray(story.aftermathParagraphs) && story.aftermathParagraphs.length > 0;
         const fullParagraphs = story.originalStory
           .split('\n')
@@ -1671,9 +1701,42 @@
             ${ctaButtonHtml}
           </article>
         `;
+
+        // Insert Google AdSense In-Feed Ad Unit after every 2nd story
+        if ((idx + 1) % 2 === 0) {
+          html += `
+            <div class="rounded-2xl bg-paper-surface/70 border border-paper-border p-3 shadow-sm">
+              <span class="block text-[10px] font-semibold uppercase tracking-wider text-paper-muted/70 mb-1.5 text-center">Sponsored</span>
+              <ins class="adsbygoogle"
+                   style="display:block"
+                   data-ad-format="fluid"
+                   data-ad-layout-key="-fb+5w+4e-db+86"
+                   data-ad-client="ca-pub-5912213505656938"
+                   data-ad-slot="4190937424"></ins>
+            </div>
+          `;
+        }
       });
 
-      document.getElementById('main-feed-list').innerHTML = html;
+      const feedListEl = document.getElementById('main-feed-list');
+      feedListEl.innerHTML = html;
+      initAdSenseUnits(document.getElementById('main-feed-view'));
+    }
+
+    function initAdSenseUnits(rootEl) {
+      if (!rootEl) return;
+      try {
+        const slots = rootEl.querySelectorAll('ins.adsbygoogle:not([data-adsbygoogle-status])');
+        slots.forEach(() => {
+          try {
+            (window.adsbygoogle = window.adsbygoogle || []).push({});
+          } catch (innerErr) {
+            // Safe fallback if AdSense is blocked or still pending domain review
+          }
+        });
+      } catch (outerErr) {
+        // Never allow ad scripts to interrupt story rendering
+      }
     }
 
     // =========================================================================
@@ -1700,6 +1763,68 @@
       }
 
       if (hasUpdate) {
+        let bodyHtml = '';
+        story.aftermathParagraphs.forEach((p, pIdx) => {
+          bodyHtml += `<p>${escapeHtml(p)}</p>`;
+          // Mid-article AdSense unit right after paragraph 2 on the aftermath page
+          if (pIdx === 1 && story.aftermathParagraphs.length > 2) {
+            bodyHtml += `
+              <div class="my-5 rounded-2xl bg-paper-bg/80 border border-paper-border p-3">
+                <span class="block text-[10px] font-semibold uppercase tracking-wider text-paper-muted/70 mb-1.5 text-center">Advertisement</span>
+                <ins class="adsbygoogle"
+                     style="display:block"
+                     data-ad-format="fluid"
+                     data-ad-layout-key="-fb+5w+4e-db+86"
+                     data-ad-client="ca-pub-5912213505656938"
+                     data-ad-slot="4190937424"></ins>
+              </div>
+            `;
+          }
+        });
+        document.getElementById('detail-aftermath-body').innerHTML = bodyHtml;
+      } else {
+        document.getElementById('detail-aftermath-body').innerHTML = `
+          <div class="rounded-2xl bg-paper-elevated/75 border border-paper-border p-4 text-[14px] text-paper-muted leading-relaxed">
+            <p class="font-semibold text-paper-ink mb-1">No 2-week follow-up letter has been sent in for this story yet.</p>
+            <p>Cast your vote below on what they should do next, or browse the stories below that already have full 2-week updates.</p>
+          </div>
+        `;
+      }
+
+      renderDetailPoll(story);
+
+      // 3 "More Stories to Read" Links + Bottom AdSense Unit
+      const withUpdates = getAllLiveStories().filter(s => s.slug !== story.slug && s.hasUpdate !== false && s.aftermathParagraphs && s.aftermathParagraphs.length > 0);
+      const otherStories = withUpdates.slice(0, 3);
+      document.getElementById('next-stories-list').innerHTML = otherStories.map((next, nIdx) => `
+        <article onclick="navigateToStory('${next.slug}')" class="cursor-pointer rounded-2xl bg-paper-surface hover:bg-paper-elevated/80 border border-paper-border p-4 transition-colors shadow-sm">
+          <div class="flex items-center justify-between text-[11px] text-paper-muted mb-1">
+            <span class="font-semibold text-amber-800 dark:text-amber-400">${escapeHtml(next.category)}</span>
+            <span>${escapeHtml(next.reads)}</span>
+          </div>
+          <h3 class="font-serif text-base font-bold text-paper-ink leading-snug mb-1.5">
+            ${escapeHtml(next.aftermathTitle)}
+          </h3>
+          <span class="text-[11px] font-semibold text-amber-700 dark:text-amber-400">Read 2-week update →</span>
+        </article>
+        ${nIdx === 1 ? `
+          <div class="rounded-2xl bg-paper-surface/70 border border-paper-border p-3 shadow-sm">
+            <span class="block text-[10px] font-semibold uppercase tracking-wider text-paper-muted/70 mb-1.5 text-center">Sponsored</span>
+            <ins class="adsbygoogle"
+                 style="display:block"
+                 data-ad-format="fluid"
+                 data-ad-layout-key="-fb+5w+4e-db+86"
+                 data-ad-client="ca-pub-5912213505656938"
+                 data-ad-slot="4190937424"></ins>
+          </div>
+        ` : ''}
+      `).join('');
+
+      initAdSenseUnits(document.getElementById('story-detail-view'));
+    }
+      }
+
+      if (hasUpdate) {
         document.getElementById('detail-aftermath-body').innerHTML = story.aftermathParagraphs
           .map(p => `<p>${escapeHtml(p)}</p>`)
           .join('');
@@ -1713,6 +1838,7 @@
       }
 
       renderDetailPoll(story);
+      initAdSenseUnits(document.getElementById('detail-adsense-wrap'));
 
       // 3 "More Stories to Read" Links (prioritize stories that already have 2-week updates)
       const withUpdates = getAllLiveStories().filter(s => s.slug !== story.slug && s.hasUpdate !== false && s.aftermathParagraphs && s.aftermathParagraphs.length > 0);
