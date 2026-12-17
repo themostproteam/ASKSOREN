@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!DOCTYPE html> 
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -42,23 +42,25 @@
   <!-- Comfortable Cool Slate-Mist Reading Theme (Default) + Soft Night Reading Mode -->
   <style>
     :root {
-      --paper-bg: #f3f5f8;
+      --paper-bg: #f6f4f0;
       --paper-surface: #ffffff;
-      --paper-elevated: #e9edf3;
-      --paper-border: #dce2ec;
-      --paper-ink: #1a202c;
-      --paper-muted: #526075;
-      --paper-amber: #b45309;
+      --paper-elevated: #efeae2;
+      --paper-border: #e4ddd1;
+      --paper-ink: #18181b;
+      --paper-muted: #57534e;
+      --paper-amber: #d97706;
     }
     html.dark {
-      --paper-bg: #14171d;
-      --paper-surface: #1c2028;
-      --paper-elevated: #252a34;
-      --paper-border: #313846;
-      --paper-ink: #eef1f6;
-      --paper-muted: #9aa5b5;
-      --paper-amber: #f59e0b;
+      --paper-bg: #111318;
+      --paper-surface: #191d26;
+      --paper-elevated: #232834;
+      --paper-border: #2e3545;
+      --paper-ink: #f4f4f5;
+      --paper-muted: #a1a1aa;
+      --paper-amber: #fbbf24;
     }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
 
   <!-- Vercel Web Analytics (Static HTML + SPA Route Tracking) -->
@@ -73,22 +75,29 @@
 <body class="bg-paper-bg text-paper-ink font-sans antialiased selection:bg-amber-500/25 selection:text-amber-900 dark:selection:text-amber-200 transition-colors duration-200">
 
   <!-- Mobile-First Editorial Container (max-w-[480px]) -->
-  <div class="max-w-[480px] mx-auto min-h-screen bg-paper-bg sm:border-x sm:border-paper-border/80 flex flex-col">
+  <div class="max-w-[480px] mx-auto min-h-screen bg-paper-bg sm:border-x sm:border-paper-border/80 flex flex-col shadow-xl">
 
     <!-- STICKY EDITORIAL HEADER -->
-    <header class="sticky top-0 z-30 bg-paper-bg/95 backdrop-blur-md border-b border-paper-border px-4 py-3 flex items-center justify-between gap-2">
+    <header class="sticky top-0 z-30 bg-paper-surface/95 backdrop-blur-md border-b border-paper-border px-4 py-3 flex items-center justify-between gap-2 shadow-sm">
       <button onclick="navigateToHome()" class="flex items-center gap-2.5 text-left focus:outline-none group">
-        <div class="w-8 h-8 rounded-xl bg-amber-600/15 dark:bg-amber-500/15 border border-amber-600/35 dark:border-amber-500/40 flex items-center justify-center group-hover:bg-amber-600/25 transition-colors">
-          <span class="font-serif font-bold text-lg text-amber-700 dark:text-amber-400">S</span>
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-500 to-rose-600 flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+          <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+          </svg>
         </div>
         <div>
-          <span class="block font-bold tracking-tight text-sm text-paper-ink leading-none">ASK SOREN</span>
-          <span class="block text-[11px] text-paper-muted mt-1 leading-none">Real Stories &amp; Updates</span>
+          <div class="flex items-center gap-1.5">
+            <span class="block font-extrabold tracking-tight text-sm text-paper-ink leading-none">ASK SOREN</span>
+            <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full text-[9px] font-bold bg-rose-500/15 text-rose-600 dark:text-rose-400">
+              <span class="w-1.5 h-1.5 rounded-full bg-rose-500 animate-pulse"></span>LIVE
+            </span>
+          </div>
+          <span class="block text-[11px] text-paper-muted mt-1 leading-none">Real Confessions &amp; 2-Week Updates</span>
         </div>
       </button>
 
       <div class="flex items-center gap-1.5">
-        <button id="theme-toggle-btn" onclick="toggleReadingTheme()" aria-label="Switch reading theme" title="Switch Warm Day / Soft Night theme" class="p-2 rounded-xl bg-paper-surface hover:bg-paper-elevated border border-paper-border text-paper-ink transition-colors">
+        <button id="theme-toggle-btn" onclick="toggleReadingTheme()" aria-label="Switch reading theme" title="Switch Warm Day / Soft Night theme" class="p-2 rounded-xl bg-paper-elevated/70 hover:bg-paper-elevated border border-paper-border text-paper-ink transition-colors">
           <svg id="theme-icon-moon" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
           </svg>
@@ -96,8 +105,11 @@
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
           </svg>
         </button>
-        <button onclick="openSubmitDrawer()" class="px-3 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 dark:bg-amber-500 dark:hover:bg-amber-400 text-white dark:text-zinc-950 text-xs font-bold transition-colors shadow-sm">
-          + Share Story
+        <button onclick="openSubmitDrawer()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-gradient-to-r from-amber-600 to-rose-600 hover:from-amber-500 hover:to-rose-500 text-white text-xs font-bold transition-all shadow-sm">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+          </svg>
+          <span>Share Story</span>
         </button>
       </div>
     </header>
@@ -107,16 +119,41 @@
          Shows all 100 complete stories untruncated + button for What Happened Next
          =================================================================== -->
     <main id="main-feed-view" class="px-4 py-4 flex-1">
-      <!-- Friendly Intro & Submission Prompt -->
-      <div class="mb-4 rounded-2xl bg-paper-surface border border-paper-border p-4 flex items-center justify-between gap-3 shadow-sm">
-        <div>
-          <h1 class="font-serif text-xl font-bold text-paper-ink leading-snug">Real Stories &amp; Updates</h1>
-          <p class="text-[13px] text-paper-muted mt-1 leading-relaxed">
-            Read each full story below, then tap the button to see what happened two weeks later.
-          </p>
+      <!-- Warm Gradient Editorial Hero Card -->
+      <div class="mb-4 rounded-2xl bg-gradient-to-br from-amber-500/15 via-rose-500/10 to-paper-surface border border-amber-500/30 p-4 shadow-sm relative overflow-hidden">
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-600/15 dark:bg-amber-500/20 text-amber-800 dark:text-amber-300 text-[10px] font-bold uppercase tracking-wider mb-1.5">
+              <svg class="w-3.5 h-3.5 text-rose-500" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2c.4 3.4-1.5 5.4-3.2 7.2-1.5 1.6-2.8 3-2.8 5.3A6 6 0 0012 20.5a6 6 0 006-6c0-2.6-1.4-4.5-3.1-6.5-.6-.7-1.2-1.5-1.6-2.3-.3 1.4-1.2 2.4-2.1 3.1.4-2.3.2-4.6.8-6.8z"/>
+              </svg>
+              <span>100 Real Reader Stories</span>
+            </span>
+            <h1 class="font-serif text-xl font-bold text-paper-ink leading-snug">Anonymous Confessions &amp; What Happened Next</h1>
+            <p class="text-[13px] text-paper-muted mt-1 leading-relaxed">
+              Read the full story below, then tap the button to see the 2-week aftermath.
+            </p>
+          </div>
+          <button onclick="openSubmitDrawer()" class="shrink-0 inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-paper-surface hover:bg-paper-elevated border border-amber-600/35 dark:border-amber-500/35 text-amber-800 dark:text-amber-400 font-bold text-xs transition-colors shadow-sm">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+            </svg>
+            <span>Send Yours</span>
+          </button>
         </div>
-        <button onclick="openSubmitDrawer()" class="shrink-0 px-3 py-2 rounded-xl bg-paper-elevated hover:bg-paper-border border border-amber-600/35 dark:border-amber-500/35 text-amber-800 dark:text-amber-400 font-bold text-xs transition-colors">
-          Send Yours
+
+        <!-- Trending Quick-Jump Strip -->
+        <button onclick="navigateToStory('11-year-divorce-regret')" class="mt-3 w-full text-left rounded-xl bg-paper-surface/90 hover:bg-paper-surface border border-paper-border px-3 py-2.5 flex items-center gap-2.5 transition-colors">
+          <div class="w-8 h-8 rounded-lg bg-rose-500/15 text-rose-600 dark:text-rose-400 flex items-center justify-center shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+            </svg>
+          </div>
+          <div class="min-w-0 flex-1">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-rose-600 dark:text-rose-400 block">Most Read Today • 34.8k reads</span>
+            <span class="text-xs font-semibold text-paper-ink truncate block">I divorced my loyal husband of 11 years for a coworker...</span>
+          </div>
+          <span class="shrink-0 text-xs font-bold text-amber-700 dark:text-amber-400">Read →</span>
         </button>
       </div>
 
@@ -187,7 +224,7 @@
       <article class="bg-paper-surface rounded-2xl border border-paper-border p-5 shadow-sm">
         <!-- Metadata Row -->
         <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-paper-muted mb-3">
-          <span id="detail-category" class="px-2.5 py-1 rounded-lg bg-amber-600/10 dark:bg-amber-500/10 text-amber-800 dark:text-amber-400 border border-amber-600/25 dark:border-amber-500/25 font-semibold text-[11px]">
+          <span id="detail-category" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-amber-600/10 dark:bg-amber-500/10 text-amber-800 dark:text-amber-400 border border-amber-600/25 dark:border-amber-500/25 font-semibold text-[11px]">
             Divorce &amp; Regret
           </span>
           <div class="flex items-center gap-2 text-[11px]">
@@ -205,14 +242,17 @@
           </p>
         </div>
 
-        <!-- Update Headline -->
+        <!-- Update Headline with Image Icon -->
         <div class="mb-2">
           <span id="detail-update-badge" class="inline-block px-2.5 py-0.5 rounded-md bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30 text-[10px] font-bold uppercase tracking-wider mb-2">
             2-Week Update Posted
           </span>
-          <h1 id="detail-title" class="font-serif text-2xl font-bold text-paper-ink leading-snug">
-            <!-- Populated dynamically -->
-          </h1>
+          <div class="flex items-start gap-3">
+            <div id="detail-title-icon" class="shrink-0 mt-0.5"></div>
+            <h1 id="detail-title" class="font-serif text-2xl font-bold text-paper-ink leading-snug">
+              <!-- Populated dynamically -->
+            </h1>
+          </div>
         </div>
 
         <p id="detail-contributor" class="text-xs text-paper-muted pb-4 mb-5 border-b border-paper-border">
@@ -311,12 +351,11 @@
         <h1 class="font-serif text-xl font-bold text-paper-ink mb-1">Admin Story Review</h1>
         <p class="text-xs text-paper-muted mb-5 leading-relaxed">
           Enter your admin PIN to review reader stories and publish them to the site.
-          <span class="block text-amber-700 dark:text-amber-400 mt-1">(Default PIN: <strong>1234</strong> — you can change this inside)</span>
         </p>
 
         <form onsubmit="handleAdminPinUnlock(event)" class="max-w-[260px] mx-auto space-y-3">
-          <input id="admin-pin-input" type="password" inputmode="numeric" maxlength="12" required placeholder="Enter PIN (1234)" class="w-full text-center tracking-[0.35em] font-bold rounded-xl bg-paper-bg border border-paper-border px-4 py-3 text-base text-paper-ink placeholder-paper-muted/60 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400" />
-          <p id="admin-pin-error" class="hidden text-xs text-red-600 dark:text-red-400 font-medium">Wrong PIN. Try 1234 or your saved PIN.</p>
+          <input id="admin-pin-input" type="password" inputmode="numeric" maxlength="12" required placeholder="Enter PIN" class="w-full text-center tracking-[0.35em] font-bold rounded-xl bg-paper-bg border border-paper-border px-4 py-3 text-base text-paper-ink placeholder-paper-muted/60 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400" />
+          <p id="admin-pin-error" class="hidden text-xs text-red-600 dark:text-red-400 font-medium">Incorrect PIN. Please try again.</p>
           <button type="submit" class="w-full py-3 px-4 rounded-xl bg-amber-600 hover:bg-amber-700 dark:bg-amber-500 dark:hover:bg-amber-400 text-white dark:text-zinc-950 font-bold text-xs transition-colors">
             Open Review Queue
           </button>
@@ -435,7 +474,7 @@
           <span id="footer-pending-badge" class="hidden px-1.5 py-0.2 rounded-full bg-amber-600 dark:bg-amber-500 text-white dark:text-zinc-950 text-[10px] font-bold">0</span>
         </button>
       </div>
-      <p class="text-[10px] text-paper-muted/75">© 2026 Ask Soren</p>
+      <p class="text-[10px] text-paper-muted/75">© 2026 Ask Soren • asksoren.xyz</p>
     </footer>
 
   </div>
@@ -1471,6 +1510,56 @@
         category: "Family & In-Laws",
         title: "My husband expects me to quit my career so I can drive his retired parents to doctor appointments every week",
         orig: "I love my job and worked hard to earn my degree.\nNow that my husband's parents have stopped driving, he suggested I quit my job to become their full-time driver and caregiver—even though he has three siblings living in the same town.\nAm I wrong for refusing to give up my career?"
+      },
+      {
+        category: "Hidden Phones",
+        title: "My husband's car Bluetooth automatically connected to a woman's phone name I have never heard of when I started his engine",
+        orig: "Yesterday morning my battery died, so I took my husband's car to drop our kids off at school.\nWhen I turned on the ignition, the dashboard screen flashed 'Connected to Chloe's iPhone'—someone who does not work at his office or belong to our family.\nWhen I asked him who Chloe was over dinner, he stared at his plate for ten seconds before claiming 'it must have been the previous owner from four years ago.'"
+      },
+      {
+        category: "Divorce & Regret",
+        title: "I ended a seven-year marriage because I thought my husband was 'too predictable'—now I miss his quiet loyalty every single night",
+        orig: "For seven years my husband packed my lunch, fixed every squeaky door in our house, and listened patiently whenever I had a rough day.\nI convinced myself our marriage lacked 'sparks' and asked for a divorce so I could feel excited again.\nOne year later, after dating people who couldn't even keep a dinner reservation, I realized steady loyalty is the rarest love on earth."
+      },
+      {
+        category: "Work Secrets",
+        title: "My fiancé and his female coworker took a 'quick coffee break' that lasted two hours at a hotel lounge across town",
+        orig: "My fiancé works from home twice a week and told me at 1:00 PM he was stepping out for fifteen minutes to grab iced coffee with a teammate.\nAt 3:15 PM he still hadn't returned, and when I checked our shared credit card app for a grocery receipt, I saw a $74 charge at a hotel rooftop bar ten miles away.\nWould you confront him the second he walks back in?"
+      },
+      {
+        category: "Family & In-Laws",
+        title: "My mother-in-law threw away my homemade birthday cake because she 'wanted everyone to eat the store-bought one she brought'",
+        orig: "I spent four hours baking my husband's favorite chocolate layer cake from scratch for his birthday dinner.\nWhile I stepped outside to greet guests, my mother-in-law carried my cake into the garage trash bin and put a grocery store sheet cake on the table instead.\nMy husband told me not to say anything so we wouldn't 'embarrass his mom'—am I wrong for being furious?"
+      },
+      {
+        category: "Hidden Phones",
+        title: "I saw a hidden folder in my girlfriend's photo gallery filled with screenshots of texts from her ex-boyfriend",
+        orig: "My girlfriend handed me her phone to show me vacation pictures from last summer.\nWhen I swiped past the album, I saw a hidden folder containing dozens of recent screenshots of late-night conversations with her ex-boyfriend—including messages where she told him she missed him.\nShe claims she 'only kept them for memories,' yet they were dated last Tuesday."
+      },
+      {
+        category: "Divorce & Regret",
+        title: "I refused to compromise on holiday visits for six years until my wife quietly filed for divorce the week after New Year's",
+        orig: "Every year my wife asked if we could spend half of December with her parents, and every year I insisted we stay in my hometown because 'my family does things bigger.'\nShe stopped arguing two years ago and simply smiled politely through every trip.\nThis January she handed me divorce papers and said she was tired of feeling like a guest in her own marriage."
+      },
+      {
+        category: "Work Secrets",
+        title: "My wife's male coworker texts her 'Did you make it home safe?' every night—even on days they didn't work together",
+        orig: "Last night my wife left her phone on the coffee table while making tea, and a text popped up from a guy on her sales team: 'Did you make it home safe tonight? Can't stop thinking about our talk.'\nMy wife had worked from home all day and hadn't even gone into the office.\nHow do you ask about a text like that without her twisting it around on you?"
+      },
+      {
+        category: "Family & In-Laws",
+        title: "My sister-in-law expects me to alter my wedding date because she wants to take a European cruise that same week",
+        orig: "My fiancé and I booked our wedding venue ten months ago and sent out save-the-date cards to all eighty guests.\nYesterday his sister called demanding we move our wedding by three weeks because she found a discount on a Mediterranean cruise during our wedding week.\nWhen we said deposits were non-refundable, she threatened not to come at all."
+      },
+      {
+        category: "Hidden Phones",
+        title: "My partner has a separate Venmo account I didn't know about—and has been sending weekly payments to a woman from his gym",
+        orig: "While helping my partner transfer money on his phone for a shared utility bill, I noticed he switched between two different Venmo profiles.\nThe second profile had a history of weekly $75 payments sent to a woman from his spin class with coffee and heart emojis in the notes.\nWhy hide a second payment app if it's just normal fitness expenses?"
+      },
+      {
+        category: "Divorce & Regret",
+        title: "I let social media convince me my faithful husband wasn't 'romantic enough'—and threw away a marriage millions would pray for",
+        orig: "Every time I scrolled online and saw staged luxury proposals and giant flower bouquets, I started resenting my husband for showing love through quiet actions like warming up my car in winter and paying off our debts.\nI asked for a separation thinking I deserved 'grand romance.'\nSix months later, I realize quiet faithfulness is the truest romance there is."
       }
     ];
 
@@ -1692,15 +1781,63 @@
     // =========================================================================
     // 4. VIEW 1: MAIN FRONT PAGE ('/') — FULL UNTRUNCATED STORIES + UPDATE CTA
     // =========================================================================
+    function getCategoryIconSvg(category, sizeClass = 'w-3.5 h-3.5') {
+      switch (category) {
+        case 'Divorce & Regret':
+          // Broken Heart / Ring Emblem
+          return `<svg class="${sizeClass} shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6l-1.5 3.5 2.5 2.5L11 16" />
+          </svg>`;
+        case 'Hidden Phones':
+          // Locked Smartphone / Notification Emblem
+          return `<svg class="${sizeClass} shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+            <rect x="6" y="2" width="12" height="20" rx="2.5" />
+            <path stroke-linecap="round" d="M11 18h2" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9.5 10V8.5a2.5 2.5 0 015 0V10m-6 0h7v4h-7v-4z" />
+          </svg>`;
+        case 'Work Secrets':
+          // Briefcase / Secret Message Emblem
+          return `<svg class="${sizeClass} shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+            <rect x="3" y="7" width="18" height="13" rx="2" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V5a2 2 0 012-2h4a2 2 0 012 2v2m-4 5v2" />
+          </svg>`;
+        case 'Family & In-Laws':
+          // Home / Family Roof Emblem
+          return `<svg class="${sizeClass} shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1v-9.5z" />
+          </svg>`;
+        default:
+          // Sparkle / All Stories Emblem
+          return `<svg class="${sizeClass} shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z" />
+          </svg>`;
+      }
+    }
+
+    function getTitleImageIconHtml(category, size = 'md') {
+      const dim = size === 'sm' ? 'w-9 h-9 rounded-lg' : 'w-11 h-11 rounded-xl';
+      const iconSize = size === 'sm' ? 'w-4 h-4' : 'w-5 h-5';
+      let gradient = 'from-amber-500 to-rose-600 shadow-rose-500/20';
+      if (category === 'Hidden Phones') gradient = 'from-indigo-500 to-violet-600 shadow-indigo-500/20';
+      if (category === 'Work Secrets') gradient = 'from-amber-500 to-orange-600 shadow-amber-500/20';
+      if (category === 'Family & In-Laws') gradient = 'from-teal-500 to-emerald-600 shadow-teal-500/20';
+      return `<div class="${dim} shrink-0 bg-gradient-to-br ${gradient} text-white flex items-center justify-center shadow-sm">
+        ${getCategoryIconSvg(category, iconSize)}
+      </div>`;
+    }
+
     function renderCategoryPills() {
       const container = document.getElementById('feed-category-pills');
       if (!container) return;
       const categories = ['All', 'Divorce & Regret', 'Hidden Phones', 'Work Secrets', 'Family & In-Laws'];
       container.innerHTML = categories.map(cat => {
         const isActive = cat === activeCategory;
+        const iconSvg = getCategoryIconSvg(cat, 'w-3.5 h-3.5');
         return `
-          <button onclick="setFeedCategory('${cat}')" class="whitespace-nowrap px-3 py-1.5 rounded-xl text-xs font-semibold transition-colors ${isActive ? 'bg-amber-600 dark:bg-amber-500 text-white dark:text-zinc-950' : 'bg-paper-surface hover:bg-paper-elevated text-paper-muted border border-paper-border'}">
-            ${cat}
+          <button onclick="setFeedCategory('${cat}')" class="inline-flex items-center gap-1.5 whitespace-nowrap px-3 py-1.5 rounded-xl text-xs font-semibold transition-colors ${isActive ? 'bg-amber-600 dark:bg-amber-500 text-white dark:text-zinc-950 shadow-sm' : 'bg-paper-surface hover:bg-paper-elevated text-paper-muted border border-paper-border'}">
+            ${iconSvg}
+            <span>${cat}</span>
           </button>
         `;
       }).join('');
@@ -1735,6 +1872,21 @@
       renderMainFeed();
     }
 
+    function getCategoryBadgeStyle(category) {
+      switch (category) {
+        case 'Divorce & Regret':
+          return 'bg-rose-500/12 text-rose-700 dark:text-rose-300 border-rose-500/25';
+        case 'Hidden Phones':
+          return 'bg-indigo-500/12 text-indigo-700 dark:text-indigo-300 border-indigo-500/25';
+        case 'Work Secrets':
+          return 'bg-amber-500/15 text-amber-800 dark:text-amber-300 border-amber-500/30';
+        case 'Family & In-Laws':
+          return 'bg-teal-500/12 text-teal-700 dark:text-teal-300 border-teal-500/25';
+        default:
+          return 'bg-amber-600/10 text-amber-800 dark:text-amber-400 border-amber-600/25';
+      }
+    }
+
     function renderMainFeed() {
       renderCategoryPills();
       const allStories = getAllLiveStories();
@@ -1765,6 +1917,8 @@
       let html = '';
       shownStories.forEach((story, idx) => {
         const hasUpdate = story.hasUpdate !== false && Array.isArray(story.aftermathParagraphs) && story.aftermathParagraphs.length > 0;
+        const badgeStyle = getCategoryBadgeStyle(story.category);
+        const catIcon = getCategoryIconSvg(story.category, 'w-3.5 h-3.5');
         const fullParagraphs = story.originalStory
           .split('\n')
           .filter(line => line.trim().length > 0)
@@ -1772,28 +1926,45 @@
           .join('');
 
         const ctaButtonHtml = hasUpdate
-          ? `<button onclick="navigateToStory('${story.slug}')" class="w-full py-3.5 px-4 rounded-xl bg-amber-600 hover:bg-amber-700 dark:bg-amber-500 dark:hover:bg-amber-400 text-white dark:text-zinc-950 font-bold text-xs sm:text-sm shadow-sm transition-all flex items-center justify-center gap-1.5">
+          ? `<button onclick="navigateToStory('${story.slug}')" class="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-amber-600 to-rose-600 hover:from-amber-500 hover:to-rose-500 text-white font-bold text-xs sm:text-sm shadow-sm transition-all flex items-center justify-center gap-2">
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+              </svg>
               <span>Read What Happened 2 Weeks Later →</span>
             </button>`
-          : `<button onclick="navigateToStory('${story.slug}')" class="w-full py-3 px-4 rounded-xl bg-paper-elevated hover:bg-paper-border border border-paper-border text-paper-ink font-semibold text-xs sm:text-sm transition-all flex items-center justify-center gap-1.5">
+          : `<button onclick="navigateToStory('${story.slug}')" class="w-full py-3 px-4 rounded-xl bg-paper-elevated hover:bg-paper-border border border-paper-border text-paper-ink font-semibold text-xs sm:text-sm transition-all flex items-center justify-center gap-2">
+              <svg class="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
               <span>Vote &amp; Check for Update →</span>
             </button>`;
 
         html += `
-          <article class="rounded-2xl bg-paper-surface border border-paper-border p-4 sm:p-5 shadow-sm hover:border-amber-600/45 dark:hover:border-amber-500/40 transition-colors">
-            <div class="flex items-center justify-between gap-2 text-[11px] text-paper-muted mb-2.5">
+          <article class="rounded-2xl bg-paper-surface border border-paper-border p-4 sm:p-5 shadow-sm hover:shadow-md hover:border-amber-500/50 transition-all relative overflow-hidden">
+            <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r ${hasUpdate ? 'from-amber-500 via-rose-500 to-amber-500' : 'from-stone-300 to-stone-400 dark:from-zinc-700 dark:to-zinc-600'}"></div>
+            <div class="flex items-center justify-between gap-2 text-[11px] text-paper-muted mb-2.5 pt-0.5">
               <div class="flex items-center gap-1.5 flex-wrap">
-                <span class="px-2 py-0.5 rounded-md bg-amber-600/10 dark:bg-amber-500/10 text-amber-800 dark:text-amber-400 border border-amber-600/25 dark:border-amber-500/25 font-semibold">
-                  ${escapeHtml(story.category)}
+                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full border font-bold ${badgeStyle}">
+                  ${catIcon}
+                  <span>${escapeHtml(story.category)}</span>
                 </span>
-                ${hasUpdate ? `<span class="px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/25 font-semibold">2-Week Update</span>` : ''}
+                ${hasUpdate ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-500/12 text-emerald-700 dark:text-emerald-300 border border-emerald-500/25 font-bold"><svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>2-Week Update</span>` : ''}
               </div>
-              <span>${escapeHtml(story.reads)}</span>
+              <span class="inline-flex items-center gap-1 font-medium shrink-0">
+                <svg class="w-3.5 h-3.5 text-paper-muted/80" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                </svg>
+                ${escapeHtml(story.reads)}
+              </span>
             </div>
 
-            <h2 onclick="navigateToStory('${story.slug}')" class="cursor-pointer font-serif text-lg sm:text-xl font-bold text-paper-ink leading-snug mb-3 hover:text-amber-700 dark:hover:text-amber-400 transition-colors">
-              ${escapeHtml(story.feedTitle)}
-            </h2>
+            <div onclick="navigateToStory('${story.slug}')" class="cursor-pointer flex items-start gap-3 mb-3 group">
+              ${getTitleImageIconHtml(story.category, 'md')}
+              <h2 class="font-serif text-lg sm:text-xl font-bold text-paper-ink leading-snug group-hover:text-rose-600 dark:group-hover:text-amber-400 transition-colors flex-1">
+                ${escapeHtml(story.feedTitle)}
+              </h2>
+            </div>
 
             <div class="space-y-2.5 text-[15px] text-paper-ink/95 leading-[1.75] mb-5">
               ${fullParagraphs}
@@ -1845,11 +2016,17 @@
     // =========================================================================
     function renderDetailPage(story) {
       const hasUpdate = story.hasUpdate !== false && Array.isArray(story.aftermathParagraphs) && story.aftermathParagraphs.length > 0;
-      document.getElementById('detail-category').textContent = story.category;
+      const detailCatEl = document.getElementById('detail-category');
+      detailCatEl.className = `inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border font-bold text-[11px] ${getCategoryBadgeStyle(story.category)}`;
+      detailCatEl.innerHTML = `${getCategoryIconSvg(story.category, 'w-3.5 h-3.5')}<span>${escapeHtml(story.category)}</span>`;
       document.getElementById('detail-reads').textContent = story.reads;
       document.getElementById('detail-read-time').textContent = story.readTime;
       document.getElementById('detail-original-story').textContent = story.originalStory;
       document.getElementById('detail-title').textContent = story.aftermathTitle;
+      const detailIconEl = document.getElementById('detail-title-icon');
+      if (detailIconEl) {
+        detailIconEl.innerHTML = getTitleImageIconHtml(story.category, 'md');
+      }
       document.getElementById('detail-contributor').textContent = story.contributor;
 
       const updateBadge = document.getElementById('detail-update-badge');
@@ -1899,14 +2076,19 @@
       const otherStories = withUpdates.slice(0, 3);
       document.getElementById('next-stories-list').innerHTML = otherStories.map((next, nIdx) => `
         <article onclick="navigateToStory('${next.slug}')" class="cursor-pointer rounded-2xl bg-paper-surface hover:bg-paper-elevated/80 border border-paper-border p-4 transition-colors shadow-sm">
-          <div class="flex items-center justify-between text-[11px] text-paper-muted mb-1">
-            <span class="font-semibold text-amber-800 dark:text-amber-400">${escapeHtml(next.category)}</span>
-            <span>${escapeHtml(next.reads)}</span>
+          <div class="flex items-start gap-3">
+            ${getTitleImageIconHtml(next.category, 'sm')}
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center justify-between text-[11px] text-paper-muted mb-1">
+                <span class="font-semibold text-amber-800 dark:text-amber-400">${escapeHtml(next.category)}</span>
+                <span>${escapeHtml(next.reads)}</span>
+              </div>
+              <h3 class="font-serif text-base font-bold text-paper-ink leading-snug mb-1.5">
+                ${escapeHtml(next.aftermathTitle)}
+              </h3>
+              <span class="text-[11px] font-semibold text-amber-700 dark:text-amber-400">Read 2-week update →</span>
+            </div>
           </div>
-          <h3 class="font-serif text-base font-bold text-paper-ink leading-snug mb-1.5">
-            ${escapeHtml(next.aftermathTitle)}
-          </h3>
-          <span class="text-[11px] font-semibold text-amber-700 dark:text-amber-400">Read 2-week update →</span>
         </article>
         ${nIdx === 1 ? `
           <div class="rounded-2xl bg-paper-surface/70 border border-paper-border p-3 shadow-sm">
@@ -1960,7 +2142,7 @@
       if (window.location.origin && window.location.origin !== 'null' && !window.location.protocol.startsWith('blob') && !window.location.protocol.startsWith('about')) {
         return `${window.location.origin}${window.location.pathname}?story=${slug}`;
       }
-      return `https://asksoren.vercel.app/?story=${slug}`;
+      return `https://asksoren.xyz/?story=${slug}`;
     }
 
     function copyDeepLinkForFB(specificSlug) {
@@ -2376,7 +2558,7 @@
       const body = document.getElementById('policy-body');
       if (type === 'privacy') {
         title.textContent = 'Privacy';
-        body.innerHTML = `<p><strong>Ask Soren</strong> does not ask for your name, email, or login to read stories or send your own story and update.</p>
+        body.innerHTML = `<p><strong>Ask Soren (asksoren.xyz)</strong> does not ask for your name, email, or login to read stories or send your own story and update.</p>
                           <p>Your browser only saves your poll votes and theme choice. Advertising partners such as Google AdSense may use standard cookies to display relevant, non-intrusive ads.</p>`;
       } else {
         title.textContent = 'About Ask Soren';
